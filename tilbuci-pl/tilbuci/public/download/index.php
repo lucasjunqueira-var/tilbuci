@@ -10,6 +10,7 @@
 /** CLASS DEFINITIONS **/
 chdir(__DIR__);
 require_once('../../app/Data.php');
+$data = new Data();
 $prefix = preg_replace('/[^a-zA-Z0-9_]/', '', $data->conf['databasePrefix']);
 $movie = isset($_GET['movie']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['movie']) : '';
 $media = isset($_GET['media']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['media']) : '';
@@ -98,6 +99,15 @@ if (isset($_GET['a'])) {
 					$path = '../../export/makers-'.$movie.'.zip';
 					if (is_file($path)) {
 						$name = 'makers-'.$movie.'.zip';
+						$mime = 'application/x-zip';
+					}
+				}
+				break;
+			case 'elearn':
+				if (isset($_GET['movie'])) {
+					$path = '../../export/package-'.$movie.'.zip';
+					if (is_file($path)) {
+						$name = 'package-'.$movie.'.zip';
 						$mime = 'application/x-zip';
 					}
 				}

@@ -1145,6 +1145,20 @@ class ActionInfo {
             ]
         ));
 
+        // e-learning
+        this.groups.push(new ActionInfoGroup(
+            Global.ln.get('window-acelearning-title'), 
+            [
+                { n: Global.ln.get('acinfo-acelarnrestarttime'), a: 'elearning.restarttime', p: [ ], e: [ ] },
+                { n: Global.ln.get('acinfo-acelarnpausetime'), a: 'elearning.pausetime', p: [ ], e: [ ] },
+                { n: Global.ln.get('acinfo-acelarnresumetime'), a: 'elearning.resumetime', p: [ ], e: [ ] },
+                { n: Global.ln.get('acinfo-acelarnfinishfree'), a: 'elearning.finishfree', p: [ ], e: [ ] },
+                { n: Global.ln.get('acinfo-acelarnfinishtracked'), a: 'elearning.finishtracked', p: [
+                    { t: 'i', n: Global.ln.get('acinfo-acelarnfinishtracked-p1'), v: '' }, 
+                ], e: [ ] },
+            ]
+        ));
+
         // contraptions
         this.groups.push(new ActionInfoGroup(
             Global.ln.get('window-acbcontraptions-title'), 

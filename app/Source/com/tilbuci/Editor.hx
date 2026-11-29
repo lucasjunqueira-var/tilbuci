@@ -47,6 +47,7 @@ import com.tilbuci.ui.window.exchange.WindowExchangeWebsite;
 import com.tilbuci.ui.window.exchange.WindowExchangeIframe;
 import com.tilbuci.ui.window.exchange.WindowExchangePwa;
 import com.tilbuci.ui.window.exchange.WindowExchangeMakers;
+import com.tilbuci.ui.window.exchange.WindowExchangeElearn;
 import com.tilbuci.ui.window.exchange.WindowExchangePublish;
 import com.tilbuci.ui.window.exchange.WindowExchangeDesktop;
 import com.tilbuci.ui.window.exchange.WindowExchangeCordova;
@@ -830,6 +831,9 @@ class Editor extends Drawer {
             case 'makers':
                 this.opened = false;
                 this.showWindow('exchangemakers');
+            case 'elearn':
+                this.opened = false;
+                this.showWindow('exchangeelearn');
             case 'menu-close':
                 this.opened = false;
             case 'window-notes':
@@ -2518,6 +2522,7 @@ class Editor extends Drawer {
                 case 'exchangedesk': this._windows['exchangedesk'] = new WindowExchangeDesktop(actionExchange);
                 case 'exchangecord': this._windows['exchangecord'] = new WindowExchangeCordova(actionExchange);
                 case 'exchangemakers': this._windows['exchangemakers'] = new WindowExchangeMakers(actionExchange);
+                case 'exchangeelearn': this._windows['exchangeelearn'] = new WindowExchangeElearn(actionExchange);
 
                 case 'mediacollection': this._windows['mediacollection'] = new WindowCollections(actionMedia);
                 case 'mediacollectionadd': this._windows['mediacollectionadd'] = new WindowCollectionsAdd(actionMedia);

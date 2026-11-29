@@ -355,14 +355,14 @@ class WindowBlockEdit extends PopupWindow {
                         switch (this._acinfo.p[i].t) {
                             case 'i':
                                 if (vali.substr(0, 1) != '#') {
-                                    if ((Std.parseFloat(vali) == null) || (Std.parseFloat(vali) == Math.NaN)) {
+                                    if ((Std.parseFloat(vali) == null) || Math.isNaN(Std.parseFloat(vali))) {
                                         ok = false;
                                         Global.showPopup(Global.ln.get('acblock-errortitle'), (Global.ln.get('acblock-paramtype') + this._acinfo.p[i].n + Global.ln.get('acblock-paramint')), 480, 180, Global.ln.get('default-ok'));
                                     }
                                 }
                             case 'f':
                                 if (vali.substr(0, 1) != '#') {
-                                    if ((Std.parseFloat(vali) == null) || (Std.parseFloat(vali) == Math.NaN)) {
+                                    if ((Std.parseFloat(vali) == null) || Math.isNaN(Std.parseFloat(vali))) {
                                         ok = false;
                                         Global.showPopup(Global.ln.get('acblock-errortitle'), (Global.ln.get('acblock-paramtype') + this._acinfo.p[i].n + Global.ln.get('acblock-paramfloat')), 480, 180, Global.ln.get('default-ok'));
                                     }
@@ -397,6 +397,9 @@ class WindowBlockEdit extends PopupWindow {
                 }
             }
         }
+
+trace ('ok depois dos is', ok);
+
         if (ok) {
             if (this._blac != null) {
                 this._blac.param = param;

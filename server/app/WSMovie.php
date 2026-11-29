@@ -115,6 +115,9 @@ class WSMovie extends Webservice
 				case 'Movie/ExportMakers':
 					$this->exportMakers();
 					break;
+				case 'Movie/ExportElearn':
+					$this->exportElearn();
+					break;
                 case 'Movie/ExportPub':
 					$this->exportPub();
 					break;
@@ -642,6 +645,22 @@ class WSMovie extends Webservice
 		if ($this->requiredFields(['movie', 'ip', 'platform'])) {
 			$mv = new Movie;
             $exp = $mv->exportMakers($this->user, $this->req['movie'], $this->req['ip'], $this->req['platform']);
+            if ($exp === false) {
+                $this->returnRequest([ 'e' => 1, 'exp' => '' ]);
+            } else {
+                $this->returnRequest([ 'e' => 0, 'exp' => $exp ]);
+            }
+		}
+	}
+
+	/**
+	 * Exports a movie as SCORM or cmi5 package for LMS.
+	 */
+	private function exportElearn() {
+		// required fields received?
+		if ($this->requiredFields(['movie', 'platform'])) {
+			$mv = new Movie;
+            $exp = $mv->exportElearn($this->user, $this->req['movie'], $this->req['platform']);
             if ($exp === false) {
                 $this->returnRequest([ 'e' => 1, 'exp' => '' ]);
             } else {

@@ -3391,6 +3391,50 @@ class ScriptParser {
                         }
                         return (true);
 
+                    // e-learning
+                    case 'elearning.restarttime':
+                        if (Syntax.code("typeof tbel_restarttime === 'function'")) {
+                            Syntax.code("tbel_restarttime()");
+                        } else {
+                            trace ('E-learning: time count restarted');
+                        }
+                        return (true);
+                    case 'elearning.pausetime':
+                        if (Syntax.code("typeof tbel_pausetime === 'function'")) {
+                            Syntax.code("tbel_pausetime()");
+                        } else {
+                            trace ('E-learning: time count paused');
+                        }
+                        return (true);
+                    case 'elearning.resumetime':
+                        if (Syntax.code("typeof tbel_resumetime === 'function'")) {
+                            Syntax.code("tbel_resumetime()");
+                        } else {
+                            trace ('E-learning: time count resumed');
+                        }
+                        return (true);
+                    case 'elearning.finishfree':
+                        if (Syntax.code("typeof tbel_finish === 'function'")) {
+                            Syntax.code("tbel_finish()");
+                        } else {
+                            trace ('E-learning: free actitivity finished');
+                        }
+                        return (true);
+                    case 'elearning.finishtracked':
+                        if (param.length >= 1) {
+                            var score:Int = this.parseInt(param[0]);
+                            if (score < 0) score = 0;
+                            if (score > 100) score = 100;
+                            if (Syntax.code("typeof tbel_send === 'function'")) {
+                                Syntax.code("tbel_send({0})", score);
+                            } else {
+                                trace ('E-learning: tracked actitivity finished with score ', score);
+                            }
+                            return (true);
+                        } else {
+                            return (false);
+                        }
+
                     // accessibility
                     case 'accessibility.setdescription':
                         if (param.length >= 1) {

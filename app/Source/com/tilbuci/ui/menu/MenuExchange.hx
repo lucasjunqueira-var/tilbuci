@@ -25,6 +25,7 @@ class MenuExchange extends DrawerMenu {
         this.addButton('btDesktop', Global.ln.get('menu-exchange-desktop'), onDesktop);
         this.addButton('btCordova', Global.ln.get('menu-exchange-cordova'), onCordova);
         this.addButton('btMakers', Global.ln.get('menu-exchange-makers'), onMakers);
+        this.addButton('btElearn', Global.ln.get('menu-exchange-elearn'), onElearn);
         this.ui.createSpacer('managecol', 5, false, this._holder);
         this.addButton('btImport', Global.ln.get('menu-exchange-import'), onImport);
     }
@@ -57,6 +58,8 @@ class MenuExchange extends DrawerMenu {
             this.ui.buttons['btCordova'].toolTip = null;
             this.ui.buttons['btMakers'].enabled = true;
             this.ui.buttons['btMakers'].toolTip = null;
+            this.ui.buttons['btElearn'].enabled = true;
+            this.ui.buttons['btElearn'].toolTip = null;
         } else {
             this.ui.buttons['btExport'].enabled = false;
             this.ui.buttons['btIframe'].enabled = false;
@@ -73,6 +76,8 @@ class MenuExchange extends DrawerMenu {
             this.ui.buttons['btCordova'].toolTip = Global.ln.get('tooltip-movie-nomovieowner');
             this.ui.buttons['btMakers'].enabled = false;
             this.ui.buttons['btMakers'].toolTip = Global.ln.get('tooltip-movie-nomovieowner');
+            this.ui.buttons['btElearn'].enabled = false;
+            this.ui.buttons['btElearn'].toolTip = Global.ln.get('tooltip-movie-nomovieowner');
         }
     }
 
@@ -137,6 +142,13 @@ class MenuExchange extends DrawerMenu {
     **/
     private  function onMakers(evt:TriggerEvent):Void {
         this._ac('makers');
+    }
+
+    /**
+        Export current movie as a SCORM or cmi5 package.
+    **/
+    private  function onElearn(evt:TriggerEvent):Void {
+        this._ac('elearn');
     }
 
     /**
