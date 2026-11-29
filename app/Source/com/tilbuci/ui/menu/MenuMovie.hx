@@ -21,16 +21,20 @@ class MenuMovie extends DrawerMenu {
     public function new(ac:Dynamic) {
         super(ac, Global.ln.get('menu-movie-title'));
         this.addButton('btNew', Global.ln.get('menu-movie-new'), onNew);
-        this.addButton('btOpen', Global.ln.get('menu-movie-open'), onOpen);
-        this.addButton('btProperties', Global.ln.get('menu-movie-properties'), onProp);
         this.addButton('btNewPDF', Global.ln.get('menu-movie-newpdf'), onNewPDF);
+        this.addButton('btOpen', Global.ln.get('menu-movie-open'), onOpen);
+        this.ui.createSpacer('btOpen', 5, false, this._holder);
+        this.addButton('btProperties', Global.ln.get('menu-movie-properties'), onProp);
         this.addButton('btUsers', Global.ln.get('menu-movie-users'), onUsers);
-        this.addButton('btRemove', Global.ln.get('menu-movie-remove'), onRemove);
         this.addButton('btNavigation', Global.ln.get('menu-movie-navigation'), onNavigation);
         this.addButton('btSnippets', Global.ln.get('menu-movie-snippets'), onSnippets);
         this.addButton('btRepublish', Global.ln.get('menu-movie-republish'), onRepublish);
         this.addButton('btNotes', Global.ln.get('menu-movie-notes'), onNotes);
         this.addButton('btQR', Global.ln.get('menu-movie-qr'), onQR);
+        this.addButton('btElearn', Global.ln.get('menu-movie-elearn'), onElearn);
+        this.ui.createSpacer('btElearn', 5, false, this._holder);
+        this.addButton('btRemove', Global.ln.get('menu-movie-remove'), onRemove);
+        this.ui.createSpacer('btRemove', 5, false, this._holder);
         this.addButton('btPlayer', Global.ln.get('menu-movie-player'), onPlayer);
     }
 
@@ -76,6 +80,8 @@ class MenuMovie extends DrawerMenu {
             this.ui.buttons['btRepublish'].toolTip = null;
             this.ui.buttons['btQR'].enabled = true;
             this.ui.buttons['btQR'].toolTip = null;
+            this.ui.buttons['btElearn'].enabled = true;
+            this.ui.buttons['btElearn'].toolTip = null;
         } else {
             if (Global.ws.level <= 50) {
                 this.ui.buttons['btRemove'].enabled = true;
@@ -100,6 +106,8 @@ class MenuMovie extends DrawerMenu {
             this.ui.buttons['btRepublish'].toolTip = Global.ln.get('tooltip-movie-nomovie');
             this.ui.buttons['btQR'].enabled = false;
             this.ui.buttons['btQR'].toolTip = Global.ln.get('tooltip-movie-nomovie');
+            this.ui.buttons['btElearn'].enabled = false;
+            this.ui.buttons['btElearn'].toolTip = Global.ln.get('tooltip-movie-nomovie');
         }
     }
 
@@ -186,6 +194,14 @@ class MenuMovie extends DrawerMenu {
     private  function onQR(evt:TriggerEvent):Void {
         this._ac('qr');
     }
+
+    /**
+        Shows the e-learn window.
+    **/
+    private  function onElearn(evt:TriggerEvent):Void {
+        this._ac('elearn');
+    }
+
 
     /**
         Opens the movie on player.

@@ -148,6 +148,12 @@ class WSMovie extends Webservice
                 case 'Movie/SaveNarrative':
 					$this->saveNarrative();
 					break;
+				case 'Movie/SaveElearning':
+					$this->saveElearning();
+					break;
+				case 'Movie/GetElearning':
+					$this->getElearning();
+					break;
                 case 'Movie/Republish':
 					$this->republish();
 					break;
@@ -810,6 +816,32 @@ class WSMovie extends Webservice
 			$mv = new Movie;
 			$error = $mv->saveNarrative($this->user, $this->req['movie'], $this->req['data']);
             $this->returnRequest([ 'e' => $error, 'ids' => $mv->info ]);
+		}
+	}
+
+	/**
+	 * Saves the movie e-learning settings.
+	 */
+	private function saveElearning() {
+		// required fields received?
+		if ($this->requiredFields(['movie', 'data'])) {
+			$mv = new Movie;
+			$error = $mv->saveElearning($this->user, $this->req['movie'], $this->req['data']);
+            $this->returnRequest([ 'e' => $error ]);
+		}
+	}
+
+	/**
+	 * Lists move e-learning settings.
+	 */
+	private function getElearning() {
+		if ($this->requiredFields(['movie'])) {
+			$mv = new Movie;
+			$list = $mv->getElearning($this->user, $this->req['movie']);
+			$this->returnRequest([ 'e' => 0, 'list' => $list ]);
+		} else {
+			// error loading list
+			$this->returnRequest([ 'e' => 1 ]);
 		}
 	}
     

@@ -120,6 +120,7 @@ import com.tilbuci.ui.window.movie.WindowMovieSequences;
 import com.tilbuci.ui.window.movie.WindowMovieSnippets;
 import com.tilbuci.ui.window.movie.WindowMovieRepublish;
 import com.tilbuci.ui.window.movie.WindowMovieQR;
+import com.tilbuci.ui.window.movie.WindowMovieElearn;
 import com.tilbuci.ui.window.movie.WindowMoviePlugins;
 import com.tilbuci.ui.window.movie.WindowMovieUsers;
 import com.tilbuci.ui.window.movie.WindowMovieRemove;
@@ -562,6 +563,9 @@ class Editor extends Drawer {
             case 'qr':
                 this.opened = false;
                 this.showWindow('qr');
+            case 'elearn':
+                this.opened = false;
+                this.showWindow('elearn');
             case 'notes':
                 this.opened = false;
                 this.showWindow('designnotes');
@@ -2490,6 +2494,7 @@ class Editor extends Drawer {
                 case 'snippets': this._windows['snippets'] = new WindowMovieSnippets(actionMovie);
                 case 'republish': this._windows['republish'] = new WindowMovieRepublish(actionMovie);
                 case 'qr': this._windows['qr'] = new WindowMovieQR(actionMovie);
+                case 'elearn': this._windows['elearn'] = new WindowMovieElearn(actionMovie);
                 case 'usermovie': this._windows['usermovie'] = new WindowMovieUsers(actionMovie);
                 case 'removemovie': this._windows['removemovie'] = new WindowMovieRemove(actionMovie);
                 case 'pluginmovie': this._windows['pluginmovie'] = new WindowMoviePlugins(actionMovie);

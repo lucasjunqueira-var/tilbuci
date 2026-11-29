@@ -19,7 +19,7 @@ class Movie extends BaseClass
 	/**
      * TilBuci expected version
      */
-    private $version = 26;
+    private $version = 27;
     
 	/**
 	 * current movie information
@@ -105,6 +105,7 @@ class Movie extends BaseClass
 			file_put_contents('../movie/'.$id.'.movie/strings.json', '{"default":{"sample":"sample text"}}');
             file_put_contents('../movie/'.$id.'.movie/contraptions.json', '{}');
             file_put_contents('../movie/'.$id.'.movie/narrative.json', '{}');
+            file_put_contents('../movie/'.$id.'.movie/elearning.json', '{}');
 		}
 		if ($ok) {
 			return ($id);
@@ -181,6 +182,7 @@ class Movie extends BaseClass
             $model . DIRECTORY_SEPARATOR . 'contraptions-base.json',
             $model . DIRECTORY_SEPARATOR . 'strings-base.json',
             $model . DIRECTORY_SEPARATOR . 'narrative-base.json',
+            $model . DIRECTORY_SEPARATOR . 'elearning-base.json',
         ];
         foreach ($templateFiles as $templateFile) {
             if (!is_file($templateFile) || !is_readable($templateFile)) {
@@ -400,8 +402,8 @@ class Movie extends BaseClass
 				// no folders
 				return (false);
 			} else {
-                // strings.json, contraptions.json and narrative.json
-                $ckt = $this->queryAll('SELECT `mv_contraptions`, `mv_strings`, `mv_narrative` FROM `' . $this->conf['databasePrefix'] . 'movies` WHERE `mv_id`=:mv', [':mv' => $id]);
+                // strings.json, contraptions.json, narrative.json and elearning.json
+                $ckt = $this->queryAll('SELECT `mv_contraptions`, `mv_strings`, `mv_narrative`, `mv_elearning` FROM `' . $this->conf['databasePrefix'] . 'movies` WHERE `mv_id`=:mv', [':mv' => $id]);
                 // decrypted file?
                 if ($decrypt) {
                     file_put_contents(('../movie/'.$id.'.movie/movie.json'), json_encode($this->info));
@@ -414,6 +416,9 @@ class Movie extends BaseClass
                         }
                         if (!is_null($ckt[0]['mv_narrative']) && ($ckt[0]['mv_narrative'] != '')) {
                             file_put_contents(('../movie/'.$id.'.movie/narrative.json'), gzdecode(base64_decode($ckt[0]['mv_narrative'])));
+                        }
+                        if (!is_null($ckt[0]['mv_elearning']) && ($ckt[0]['mv_elearning'] != '')) {
+                            file_put_contents(('../movie/'.$id.'.movie/elearning.json'), gzdecode(base64_decode($ckt[0]['mv_elearning'])));
                         }
                     }
                     $ckt = $this->queryAll('SELECT `st_file`, `st_content` FROM `' . $this->conf['databasePrefix'] . 'strings` WHERE `st_movie`=:mv', [':mv' => $id]);
@@ -438,6 +443,9 @@ class Movie extends BaseClass
                             if (!is_null($ckt[0]['mv_narrative']) && ($ckt[0]['mv_narrative'] != '')) {
                                 file_put_contents(('../movie/'.$id.'.movie/narrative.json'), $this->encryptTBFile($this->info['id'], gzdecode(base64_decode($ckt[0]['mv_narrative']))));
                             }
+                            if (!is_null($ckt[0]['mv_elearning']) && ($ckt[0]['mv_elearning'] != '')) {
+                                file_put_contents(('../movie/'.$id.'.movie/elearning.json'), $this->encryptTBFile($this->info['id'], gzdecode(base64_decode($ckt[0]['mv_elearning']))));
+                            }
                         }
                         $ckt = $this->queryAll('SELECT `st_file`, `st_content` FROM `' . $this->conf['databasePrefix'] . 'strings` WHERE `st_movie`=:mv', [':mv' => $id]);
                         foreach ($ckt as $t) {
@@ -458,6 +466,9 @@ class Movie extends BaseClass
                             }
                             if (!is_null($ckt[0]['mv_narrative']) && ($ckt[0]['mv_narrative'] != '')) {
                                 file_put_contents(('../movie/'.$id.'.movie/narrative.json'), gzdecode(base64_decode($ckt[0]['mv_narrative'])));
+                            }
+                            if (!is_null($ckt[0]['mv_elearning']) && ($ckt[0]['mv_elearning'] != '')) {
+                                file_put_contents(('../movie/'.$id.'.movie/elearning.json'), gzdecode(base64_decode($ckt[0]['mv_elearning'])));
                             }
                         }
                         $ckt = $this->queryAll('SELECT `st_file`, `st_content` FROM `' . $this->conf['databasePrefix'] . 'strings` WHERE `st_movie`=:mv', [':mv' => $id]);
@@ -1524,6 +1535,8 @@ class Movie extends BaseClass
                                         if (is_file('../movie/'.$movie.'.movie/contraptions.json')) $contraptions = file_get_contents('../movie/'.$movie.'.movie/contraptions.json');
                                         $narrative = '';
                                         if (is_file('../movie/'.$movie.'.movie/narrative.json')) $narrative = file_get_contents('../movie/'.$movie.'.movie/narrative.json');
+                                        $elearning = '';
+                                        if (is_file('../movie/'.$movie.'.movie/elearning.json')) $elearning = file_get_contents('../movie/'.$movie.'.movie/elearning.json');
                                         // adjust json values
                                         $json['id'] = $movie;
                                         if (!isset($json['author'])) $json['author'] = $user;
@@ -1565,7 +1578,7 @@ class Movie extends BaseClass
                                             $json['plugins'] = $plg;
                                         }
                                         file_put_contents('../movie/'.$movie.'.movie/movie.json', json_encode($json));
-                                        if (!$this->execute('INSERT INTO `' . $this->conf['databasePrefix'] . 'movies` (`mv_id`, `mv_user`, `mv_collaborators`, `mv_author`, `mv_title`, `mv_about`, `mv_copyright`, `mv_copyleft`, `mv_tags`, `mv_favicon`, `mv_image`, `mv_key`, `mv_start`, `mv_acstart`, `mv_screenbig`, `mv_screensmall`, `mv_screentype`, `mv_screenbg`, `mv_interval`, `mv_origin`, `mv_animation`, `mv_fonts`, `mv_style`, `mv_actions`, `mv_theme`, `mv_texts`, `mv_numbers`, `mv_flags`, `mv_plugins`, `mv_created`, `mv_updated`, `mv_loading`, `mv_encrypted`, `mv_highlight`, `mv_contraptions`, `mv_strings`, `mv_narrative`) VALUES (:mv_id, :mv_user, :mv_collaborators, :mv_author, :mv_title, :mv_about, :mv_copyright, :mv_copyleft, :mv_tags, :mv_favicon, :mv_image, :mv_key, :mv_start, :mv_acstart, :mv_screenbig, :mv_screensmall, :mv_screentype, :mv_screenbg, :mv_interval, :mv_origin, :mv_animation, :mv_fonts, :mv_style, :mv_actions, :mv_theme, :mv_texts, :mv_numbers, :mv_flags, :mv_plugins, :mv_created, :mv_updated, :mv_loading, :mv_encrypted, :mv_highlight, :mv_contraptions, :mv_strings, :mv_narrative)', [
+                                        if (!$this->execute('INSERT INTO `' . $this->conf['databasePrefix'] . 'movies` (`mv_id`, `mv_user`, `mv_collaborators`, `mv_author`, `mv_title`, `mv_about`, `mv_copyright`, `mv_copyleft`, `mv_tags`, `mv_favicon`, `mv_image`, `mv_key`, `mv_start`, `mv_acstart`, `mv_screenbig`, `mv_screensmall`, `mv_screentype`, `mv_screenbg`, `mv_interval`, `mv_origin`, `mv_animation`, `mv_fonts`, `mv_style`, `mv_actions`, `mv_theme`, `mv_texts`, `mv_numbers`, `mv_flags`, `mv_plugins`, `mv_created`, `mv_updated`, `mv_loading`, `mv_encrypted`, `mv_highlight`, `mv_contraptions`, `mv_strings`, `mv_narrative`, `mv_elearning`) VALUES (:mv_id, :mv_user, :mv_collaborators, :mv_author, :mv_title, :mv_about, :mv_copyright, :mv_copyleft, :mv_tags, :mv_favicon, :mv_image, :mv_key, :mv_start, :mv_acstart, :mv_screenbig, :mv_screensmall, :mv_screentype, :mv_screenbg, :mv_interval, :mv_origin, :mv_animation, :mv_fonts, :mv_style, :mv_actions, :mv_theme, :mv_texts, :mv_numbers, :mv_flags, :mv_plugins, :mv_created, :mv_updated, :mv_loading, :mv_encrypted, :mv_highlight, :mv_contraptions, :mv_strings, :mv_narrative, :mv_elearning)', [
                                             ':mv_id' => $json['id'], 
                                             ':mv_user' => $user, 
                                             ':mv_collaborators' => '', 
@@ -1603,6 +1616,7 @@ class Movie extends BaseClass
                                             ':mv_contraptions' => $contraptions == '' ? '' : base64_encode(gzencode($contraptions)), 
                                             ':mv_strings' => $strings == '' ? '' : base64_encode(gzencode($strings)), 
                                             ':mv_narrative' => $narrative == '' ? '' : base64_encode(gzencode($narrative)), 
+                                            ':mv_elearning' => $elearning == '' ? '' : base64_encode(gzencode($elearning)), 
                                         ])) {
                                             // error saving movie
                                             $dir = '../movie/'.$movie.'.movie/';
@@ -2480,6 +2494,7 @@ class Movie extends BaseClass
                             if (is_file('../../export/pwa-'.$movie.'/movie/'.$movie.'.movie/strings.json')) $offline[] = $url . 'movie/'.$movie.'.movie/strings.json';
                             if (is_file('../../export/pwa-'.$movie.'/movie/'.$movie.'.movie/contraptions.json')) $offline[] = $url . 'movie/'.$movie.'.movie/contraptions.json';
                             if (is_file('../../export/pwa-'.$movie.'/movie/'.$movie.'.movie/narrative.json')) $offline[] = $url . 'movie/'.$movie.'.movie/narrative.json';
+                            if (is_file('../../export/pwa-'.$movie.'/movie/'.$movie.'.movie/elearning.json')) $offline[] = $url . 'movie/'.$movie.'.movie/elearning.json';
                             // check offline scenes
                             $collections = [ ];
                             $cks = $this->queryAll('SELECT `sc_id`, `sc_collections` FROM `' . $this->conf['databasePrefix'] . 'scenes` WHERE `sc_movie`=:mv AND `sc_published`=:pub', [ ':mv' => $movie, ':pub' => '1' ]);
@@ -3963,6 +3978,68 @@ class Movie extends BaseClass
             return (1);
         }
     }
+
+    /**
+     * Saves the movie e-learning settings
+     * @param   string  $user   request user
+     * @param   string  $movie  the movie id
+     * @param   string  $data   the json elearning data
+     * @return  int error code
+     * 0 => elearning saved
+     * 1 => not enough permissions
+     * 2 => corrupted e-learning data
+     */
+    public function saveElearning($user, $movie, $data) {
+        $ckm = $this->queryAll('SELECT `mv_id`, `mv_encrypted` FROM `' . $this->conf['databasePrefix'] . 'movies` WHERE `mv_id`=:id AND (`mv_user`=:user OR `mv_collaborators` LIKE :col)', [
+            ':id' => $movie, 
+            ':user' => $user, 
+            ':col' => '%' . trim($user) . '%', 
+        ]);
+        if (count($ckm) > 0) {
+            $json = json_decode($data, true);
+            if (json_last_error() != JSON_ERROR_NONE) {
+                return (2);
+            } else {
+                $this->execute('UPDATE `' . $this->conf['databasePrefix'] . 'movies` SET `mv_elearning`=:el WHERE `mv_id`=:mv', [
+                    ':el' => base64_encode(gzencode(json_encode($json))), 
+                    ':mv' => $movie, 
+                ]);
+                if ($ckm[0]['mv_encrypted'] == '1') {
+                    file_put_contents(('../movie/'.$movie.'.movie/elearning.json'), $this->encryptTBFile($movie, json_encode($json)));
+                } else {
+                    file_put_contents('../movie/'.$movie.'.movie/elearning.json', json_encode($json));
+                }
+                return (0);
+            }
+        } else {
+            return (1);
+        }
+    }
+
+    /**
+	 * Lists current e-learning settings.
+	 * @return array e-learning settings
+	 */
+	public function getElearning($user, $movie) {
+		$ret = [ ];
+		$ck = $this->queryAll('SELECT `mv_elearning` FROM `' . $this->conf['databasePrefix'] . 'movies` WHERE `mv_id`=:mv', [
+			':mv' => $movie, 
+		]);
+		if (count($ck) > 0) {
+            if (!is_null($ck[0]['mv_elearning'])) {
+                try {
+                    $elearning = gzdecode(base64_decode($ck[0]['mv_elearning']));
+                } catch (\Exception $e) {
+                    $elearning = '[]';
+                }
+                $elearning = json_decode($elearning, true);
+                if (json_last_error() == \JSON_ERROR_NONE) {
+                    $ret = $elearning;
+                }
+            }
+        }
+		return ($ret);
+	}
     
     /**
      * Re-published all movie files.

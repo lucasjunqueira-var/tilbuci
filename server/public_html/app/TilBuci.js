@@ -938,7 +938,7 @@ ApplicationMain.main = function() {
 };
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
-	app.meta.h["build"] = "167";
+	app.meta.h["build"] = "171";
 	app.meta.h["company"] = "VAR";
 	app.meta.h["file"] = "TilBuci";
 	app.meta.h["name"] = "TilBuci";
@@ -7990,6 +7990,10 @@ com_tilbuci_Editor.prototype = $extend(feathers_controls_Drawer.prototype,{
 	}
 	,actionMenuMovie: function(ac) {
 		switch(ac) {
+		case "elearn":
+			this.set_opened(false);
+			this.showWindow("elearn");
+			break;
 		case "menu-close":
 			this.set_opened(false);
 			break;
@@ -10107,6 +10111,11 @@ com_tilbuci_Editor.prototype = $extend(feathers_controls_Drawer.prototype,{
 				var this1 = this._windows;
 				var v = new com_tilbuci_ui_window_scene_WindowSceneDflow($bind(this,this.actionScene));
 				this1.h["dflowscene"] = v;
+				break;
+			case "elearn":
+				var this1 = this._windows;
+				var v = new com_tilbuci_ui_window_movie_WindowMovieElearn($bind(this,this.actionMovie));
+				this1.h["elearn"] = v;
 				break;
 			case "exchangecord":
 				var this1 = this._windows;
@@ -61619,16 +61628,20 @@ com_tilbuci_ui_menu_MenuMedia.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 var com_tilbuci_ui_menu_MenuMovie = function(ac) {
 	com_tilbuci_ui_menu_DrawerMenu.call(this,ac,com_tilbuci_data_Global.ln.get("menu-movie-title"));
 	this.addButton("btNew",com_tilbuci_data_Global.ln.get("menu-movie-new"),$bind(this,this.onNew));
-	this.addButton("btOpen",com_tilbuci_data_Global.ln.get("menu-movie-open"),$bind(this,this.onOpen));
-	this.addButton("btProperties",com_tilbuci_data_Global.ln.get("menu-movie-properties"),$bind(this,this.onProp));
 	this.addButton("btNewPDF",com_tilbuci_data_Global.ln.get("menu-movie-newpdf"),$bind(this,this.onNewPDF));
+	this.addButton("btOpen",com_tilbuci_data_Global.ln.get("menu-movie-open"),$bind(this,this.onOpen));
+	this.ui.createSpacer("btOpen",5,false,this._holder);
+	this.addButton("btProperties",com_tilbuci_data_Global.ln.get("menu-movie-properties"),$bind(this,this.onProp));
 	this.addButton("btUsers",com_tilbuci_data_Global.ln.get("menu-movie-users"),$bind(this,this.onUsers));
-	this.addButton("btRemove",com_tilbuci_data_Global.ln.get("menu-movie-remove"),$bind(this,this.onRemove));
 	this.addButton("btNavigation",com_tilbuci_data_Global.ln.get("menu-movie-navigation"),$bind(this,this.onNavigation));
 	this.addButton("btSnippets",com_tilbuci_data_Global.ln.get("menu-movie-snippets"),$bind(this,this.onSnippets));
 	this.addButton("btRepublish",com_tilbuci_data_Global.ln.get("menu-movie-republish"),$bind(this,this.onRepublish));
 	this.addButton("btNotes",com_tilbuci_data_Global.ln.get("menu-movie-notes"),$bind(this,this.onNotes));
 	this.addButton("btQR",com_tilbuci_data_Global.ln.get("menu-movie-qr"),$bind(this,this.onQR));
+	this.addButton("btElearn",com_tilbuci_data_Global.ln.get("menu-movie-elearn"),$bind(this,this.onElearn));
+	this.ui.createSpacer("btElearn",5,false,this._holder);
+	this.addButton("btRemove",com_tilbuci_data_Global.ln.get("menu-movie-remove"),$bind(this,this.onRemove));
+	this.ui.createSpacer("btRemove",5,false,this._holder);
 	this.addButton("btPlayer",com_tilbuci_data_Global.ln.get("menu-movie-player"),$bind(this,this.onPlayer));
 };
 $hxClasses["com.tilbuci.ui.menu.MenuMovie"] = com_tilbuci_ui_menu_MenuMovie;
@@ -61674,6 +61687,8 @@ com_tilbuci_ui_menu_MenuMovie.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 			this.ui.buttons.h["btRepublish"].set_toolTip(null);
 			this.ui.buttons.h["btQR"].set_enabled(true);
 			this.ui.buttons.h["btQR"].set_toolTip(null);
+			this.ui.buttons.h["btElearn"].set_enabled(true);
+			this.ui.buttons.h["btElearn"].set_toolTip(null);
 		} else {
 			if(com_tilbuci_data_Global.ws.get_level() <= 50) {
 				this.ui.buttons.h["btRemove"].set_enabled(true);
@@ -61698,6 +61713,8 @@ com_tilbuci_ui_menu_MenuMovie.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 			this.ui.buttons.h["btRepublish"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovie"));
 			this.ui.buttons.h["btQR"].set_enabled(false);
 			this.ui.buttons.h["btQR"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovie"));
+			this.ui.buttons.h["btElearn"].set_enabled(false);
+			this.ui.buttons.h["btElearn"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovie"));
 		}
 	}
 	,kill: function() {
@@ -61735,6 +61752,9 @@ com_tilbuci_ui_menu_MenuMovie.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 	}
 	,onQR: function(evt) {
 		this._ac("qr");
+	}
+	,onElearn: function(evt) {
+		this._ac("elearn");
 	}
 	,onPlayer: function(evt) {
 		var request = new openfl_net_URLRequest(com_tilbuci_data_GlobalPlayer.base + "app/?mv=" + com_tilbuci_data_GlobalPlayer.movie.get_mvId());
@@ -70709,6 +70729,280 @@ com_tilbuci_ui_window_media_WindowTimedAction.prototype = $extend(com_tilbuci_ui
 		}
 	}
 	,__class__: com_tilbuci_ui_window_media_WindowTimedAction
+});
+var com_tilbuci_ui_window_movie_WindowMovieElearn = function(ac) {
+	this._act = [];
+	com_tilbuci_ui_window_PopupWindow.call(this,ac,com_tilbuci_data_Global.ln.get("window-movieelearn-title"),800,com_tilbuci_ui_base_InterfaceFactory.pickValue(630,690),false,true,true);
+};
+$hxClasses["com.tilbuci.ui.window.movie.WindowMovieElearn"] = com_tilbuci_ui_window_movie_WindowMovieElearn;
+com_tilbuci_ui_window_movie_WindowMovieElearn.__name__ = "com.tilbuci.ui.window.movie.WindowMovieElearn";
+com_tilbuci_ui_window_movie_WindowMovieElearn.__super__ = com_tilbuci_ui_window_PopupWindow;
+com_tilbuci_ui_window_movie_WindowMovieElearn.prototype = $extend(com_tilbuci_ui_window_PopupWindow.prototype,{
+	_act: null
+	,startInterface: function(evt) {
+		var order = this.ui.createHContainer("order");
+		order.addChild(new com_tilbuci_ui_component_IDButton("orderup",$bind(this,this.onUp),null,com_tilbuci_statictools_Assets.getBitmapData("btUp"),false));
+		order.addChild(new com_tilbuci_ui_component_IDButton("orderdown",$bind(this,this.onDown),null,com_tilbuci_statictools_Assets.getBitmapData("btDown"),false));
+		order.setWidth(360);
+		var tmp = com_tilbuci_data_Global.ln.get("window-movieseq-title");
+		var tmp1 = this.ui;
+		var tmp2 = this.ui;
+		var tmp3 = { tp : "Label", id : "activities", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-activities"), vr : ""};
+		var tmp4 = { tp : "Button", id : "load", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-load"), ac : $bind(this,this.onLoad)};
+		var tmp5 = { tp : "Button", id : "remove", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-remove"), ac : $bind(this,this.onRemove)};
+		var tmp6 = com_tilbuci_data_Global.ln.get("window-movieelearn-about");
+		var tmp7 = tmp2.forge("leftcol",[tmp3,{ tp : "List", id : "activities", vl : [], sl : null, ht : 300},{ tp : "Custom", cont : order},{ tp : "Spacer", id : "order", ht : 10, ln : false},tmp4,tmp5,{ tp : "Spacer", id : "order", ht : 5, ln : false},{ tp : "Label", id : "about", tx : tmp6, vr : feathers_controls_Label.VARIANT_DETAIL}]);
+		var tmp2 = this.ui;
+		var tmp3 = { tp : "Label", id : "properties", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-properties"), vr : ""};
+		var tmp4 = { tp : "Label", id : "name", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-name"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp5 = { tp : "Label", id : "description", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-description"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp6 = { tp : "Label", id : "scene", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-scene"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp8 = { tp : "Label", id : "type", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-type"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp9 = { tp : "Select", id : "type", vl : [{ text : com_tilbuci_data_Global.ln.get("window-movieelearn-tracked"), value : "tracked"},{ text : com_tilbuci_data_Global.ln.get("window-movieelearn-free"), value : "free"}], sl : "tracked"};
+		var tmp10 = { tp : "Label", id : "score", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-score"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp11 = { tp : "Button", id : "add", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-add"), ac : $bind(this,this.onAdd)};
+		var tmp12 = com_tilbuci_data_Global.ln.get("window-movieelearn-update");
+		this.addForm(tmp,tmp1.createColumnHolder("columns",tmp7,tmp2.forge("rightcol",[tmp3,tmp4,{ tp : "TInput", id : "name", vl : "", vr : ""},tmp5,{ tp : "TInput", id : "description", vl : "", vr : ""},tmp6,{ tp : "Select", id : "scene", vl : [], sl : ""},tmp8,tmp9,tmp10,{ tp : "Numeric", id : "score", mn : 0, mx : 100, vl : 60, st : 1},{ tp : "Spacer", id : "add", ht : 10, ln : false},tmp11,{ tp : "Button", id : "update", tx : tmp12, ac : $bind(this,this.onUpdate)}]),this.ui.forge("bottom",[{ tp : "Button", id : "create", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-save"), ac : $bind(this,this.onSave)}]),530));
+		this.ui.listDbClick("activities",$bind(this,this.onLoad));
+		this.ui.labels.h["about"].set_wordWrap(true);
+		com_tilbuci_ui_window_PopupWindow.prototype.startInterface.call(this);
+	}
+	,kill: function() {
+		com_tilbuci_ui_window_PopupWindow.prototype.kill.call(this);
+	}
+	,acStart: function() {
+		this.ui.setListValues("activities",[]);
+		this.ui.setSelectOptions("scene",[]);
+		this.ui.setSelectValue("type","tracked");
+		var tmp = com_tilbuci_data_Global.ws;
+		var _g = new haxe_ds_StringMap();
+		var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+		_g.h["movie"] = value;
+		tmp.send("Scene/List",_g,$bind(this,this.onList));
+	}
+	,onUp: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			var index = this.ui.lists.h["activities"].get_selectedIndex();
+			if(index > 0) {
+				var val = this.ui.lists.h["activities"].get_dataProvider().get(index).value;
+				var newact = [];
+				var _g = 0;
+				var _g1 = this.ui.lists.h["activities"].get_dataProvider().get_length();
+				while(_g < _g1) {
+					var n = _g++;
+					if(n == index - 1) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(index).value);
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+					} else if(n != index) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+					}
+				}
+				while(this._act.length > 0) this._act.shift();
+				this._act = newact;
+				this.refreshList();
+				this.ui.setListSelectValue("activities",val);
+			}
+		}
+	}
+	,onDown: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			var index = this.ui.lists.h["activities"].get_selectedIndex();
+			if(index < this.ui.lists.h["activities"].get_dataProvider().get_length() - 1) {
+				var val = this.ui.lists.h["activities"].get_dataProvider().get(index).value;
+				var newact = [];
+				var _g = 0;
+				var _g1 = this.ui.lists.h["activities"].get_dataProvider().get_length();
+				while(_g < _g1) {
+					var n = _g++;
+					if(n == index + 1) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(index).value);
+					} else if(n != index) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+					}
+				}
+				while(this._act.length > 0) this._act.shift();
+				this._act = newact;
+				this.refreshList();
+				this.ui.setListSelectValue("activities",val);
+			}
+		}
+	}
+	,onRemove: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			this._act.splice(this.ui.lists.h["activities"].get_selectedIndex(),1);
+			this.refreshList();
+		}
+	}
+	,onAdd: function(evt) {
+		if(this.ui.inputs.h["name"].get_text() == "") {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noname"),420,150,this.stage);
+		} else if(this.ui.inputs.h["description"].get_text() == "") {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nodescription"),420,150,this.stage);
+		} else {
+			var found = false;
+			var _g = 0;
+			var _g1 = this._act;
+			while(_g < _g1.length) {
+				var acts = _g1[_g];
+				++_g;
+				if(acts.sceneid == this.ui.selects.h["scene"].get_selectedItem().value) {
+					found = true;
+				}
+			}
+			if(found) {
+				this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noscene"),420,150,this.stage);
+			} else {
+				var score = Math.round(this.ui.numerics.h["score"].get_value());
+				if(score < 0) {
+					score = 0;
+				}
+				if(score > 100) {
+					score = 100;
+				}
+				this._act.push({ name : this.ui.inputs.h["name"].get_text(), description : this.ui.inputs.h["description"].get_text(), scenename : this.ui.selects.h["scene"].get_selectedItem().text, sceneid : this.ui.selects.h["scene"].get_selectedItem().value, type : this.ui.selects.h["type"].get_selectedItem().value, score : score});
+				this.ui.inputs.h["name"].set_text("");
+				this.ui.inputs.h["description"].set_text("");
+				this.ui.setSelectValue("type","tracked");
+				this.ui.numerics.h["score"].set_value(60);
+				this.refreshList();
+			}
+		}
+	}
+	,onLoad: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			var act = this.ui.lists.h["activities"].get_selectedItem().value;
+			this.ui.inputs.h["name"].set_text(act.name);
+			this.ui.inputs.h["description"].set_text(act.description);
+			this.ui.setSelectValue("scene",act.sceneid);
+			this.ui.setSelectValue("type",act.type);
+			this.ui.numerics.h["score"].set_value(act.score);
+		}
+	}
+	,onUpdate: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			if(this.ui.inputs.h["name"].get_text() == "") {
+				this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noname"),420,150,this.stage);
+			} else if(this.ui.inputs.h["description"].get_text() == "") {
+				this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nodescription"),420,150,this.stage);
+			} else {
+				var found = false;
+				var _g = 0;
+				var _g1 = this._act;
+				while(_g < _g1.length) {
+					var acts = _g1[_g];
+					++_g;
+					if(acts.sceneid == this.ui.selects.h["scene"].get_selectedItem().value) {
+						found = true;
+					}
+				}
+				if(this.ui.selects.h["scene"].get_selectedItem().value == this.ui.lists.h["activities"].get_selectedItem().value.sceneid) {
+					found = false;
+				}
+				if(found) {
+					this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noscene"),420,150,this.stage);
+				} else {
+					var score = Math.round(this.ui.numerics.h["score"].get_value());
+					if(score < 0) {
+						score = 0;
+					}
+					if(score > 100) {
+						score = 100;
+					}
+					this._act[this.ui.lists.h["activities"].get_selectedIndex()] = { name : this.ui.inputs.h["name"].get_text(), description : this.ui.inputs.h["description"].get_text(), scenename : this.ui.selects.h["scene"].get_selectedItem().text, sceneid : this.ui.selects.h["scene"].get_selectedItem().value, type : this.ui.selects.h["type"].get_selectedItem().value, score : score};
+					this.ui.inputs.h["name"].set_text("");
+					this.ui.inputs.h["description"].set_text("");
+					this.ui.setSelectValue("type","tracked");
+					this.ui.numerics.h["score"].set_value(60);
+					this.refreshList();
+				}
+			}
+		}
+	}
+	,refreshList: function() {
+		var list = [];
+		var _g = 0;
+		var _g1 = this._act;
+		while(_g < _g1.length) {
+			var act = _g1[_g];
+			++_g;
+			list.push({ text : act.name, value : act});
+		}
+		this.ui.setListValues("activities",list);
+	}
+	,onSave: function(evt) {
+		var tmp = com_tilbuci_data_Global.ws;
+		var _g = new haxe_ds_StringMap();
+		var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+		_g.h["movie"] = value;
+		var value = com_tilbuci_statictools_StringStatic.jsonStringify(this._act);
+		_g.h["data"] = value;
+		tmp.send("Movie/SaveElearning",_g,$bind(this,this.onSaveReturn));
+	}
+	,onSaveReturn: function(ok,ld) {
+		if(ok) {
+			if(ld.map.h["e"] == 1) {
+				com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-ersave1"),320,150,com_tilbuci_data_Global.ln.get("default-ok"));
+			} else if(ld.map.h["e"] == 2) {
+				com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-ersave"),320,150,com_tilbuci_data_Global.ln.get("default-ok"));
+			} else {
+				com_tilbuci_data_Global.showMsg(com_tilbuci_data_Global.ln.get("window-movieelearn-oksave"));
+				feathers_core_PopUpManager.removePopUp(this);
+			}
+		} else {
+			com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-ersave"),320,150,com_tilbuci_data_Global.ln.get("default-ok"));
+		}
+	}
+	,onList: function(ok,ld) {
+		if(!ok) {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nolist"),420,150,this.stage);
+			feathers_core_PopUpManager.removePopUp(this);
+		} else if(ld.map.h["e"] == 0) {
+			var ar = ld.map.h["list"];
+			if(ar.length > 0) {
+				var items = [];
+				var _g = 0;
+				while(_g < ar.length) {
+					var i = ar[_g];
+					++_g;
+					items.push({ text : Reflect.field(i,"title"), value : Reflect.field(i,"id")});
+				}
+				this.ui.setSelectOptions("scene",items);
+			}
+			var tmp = com_tilbuci_data_Global.ws;
+			var _g = new haxe_ds_StringMap();
+			var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+			_g.h["movie"] = value;
+			tmp.send("Movie/GetElearning",_g,$bind(this,this.onElearn));
+		} else {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nolist"),420,150,this.stage);
+			feathers_core_PopUpManager.removePopUp(this);
+		}
+	}
+	,onElearn: function(ok,ld) {
+		if(!ok) {
+			haxe_Log.trace("não ok",{ fileName : "Source/com/tilbuci/ui/window/movie/WindowMovieElearn.hx", lineNumber : 328, className : "com.tilbuci.ui.window.movie.WindowMovieElearn", methodName : "onElearn"});
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noelearn"),420,150,this.stage);
+			this._act = [];
+		} else if(ld.map.h["e"] == 0) {
+			this._act = [];
+			var ar = ld.map.h["list"];
+			if(ar.length > 0) {
+				var _g = 0;
+				while(_g < ar.length) {
+					var i = ar[_g];
+					++_g;
+					this._act.push({ "name" : Reflect.field(i,"name"), "description" : Reflect.field(i,"description"), "scenename" : Reflect.field(i,"scenename"), "sceneid" : Reflect.field(i,"sceneid"), "type" : Reflect.field(i,"type"), "score" : Reflect.field(i,"score")});
+				}
+			}
+		} else {
+			haxe_Log.trace("erro nção 0",{ fileName : "Source/com/tilbuci/ui/window/movie/WindowMovieElearn.hx", lineNumber : 346, className : "com.tilbuci.ui.window.movie.WindowMovieElearn", methodName : "onElearn"});
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noelearn"),420,150,this.stage);
+			this._act = [];
+		}
+		this.refreshList();
+	}
+	,__class__: com_tilbuci_ui_window_movie_WindowMovieElearn
 });
 var com_tilbuci_ui_window_movie_WindowMovieNew = function(ac) {
 	com_tilbuci_ui_window_PopupWindow.call(this,ac,com_tilbuci_data_Global.ln.get("window-movienew-title"),800,com_tilbuci_ui_base_InterfaceFactory.pickValue(430,520),false);
@@ -158191,7 +158485,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 459037;
+	this.version = 166821;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
