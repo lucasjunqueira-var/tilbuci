@@ -938,7 +938,7 @@ ApplicationMain.main = function() {
 };
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
-	app.meta.h["build"] = "172";
+	app.meta.h["build"] = "173";
 	app.meta.h["company"] = "VAR";
 	app.meta.h["file"] = "TilBuci";
 	app.meta.h["name"] = "TilBuci";
@@ -38582,13 +38582,6 @@ com_tilbuci_script_ScriptParser.prototype = {
 				case "contraption.showloading":
 					com_tilbuci_data_GlobalPlayer.contraptions.showLoadingIc();
 					return true;
-				case "contraption.soudstop":
-					if(param.length > 0) {
-						com_tilbuci_data_GlobalPlayer.contraptions.soundStop(this.parseString(param[0]));
-					} else {
-						com_tilbuci_data_GlobalPlayer.contraptions.soundStop();
-					}
-					return true;
 				case "contraption.soundpause":
 					if(param.length > 0) {
 						com_tilbuci_data_GlobalPlayer.contraptions.soundPause(this.parseString(param[0]));
@@ -38603,6 +38596,13 @@ com_tilbuci_script_ScriptParser.prototype = {
 						return false;
 					}
 					break;
+				case "contraption.soundstop":
+					if(param.length > 0) {
+						com_tilbuci_data_GlobalPlayer.contraptions.soundStop(this.parseString(param[0]));
+					} else {
+						com_tilbuci_data_GlobalPlayer.contraptions.soundStop();
+					}
+					return true;
 				case "contraption.soundvolume":
 					if(param.length > 1) {
 						com_tilbuci_data_GlobalPlayer.contraptions.soundVolume(this.parseInt(param[0]),this.parseString(param[1]));
@@ -158610,7 +158610,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 992617;
+	this.version = 407234;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";

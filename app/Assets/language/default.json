@@ -1410,7 +1410,7 @@
 	"window-exchelearn-platform": "Package format", 
 	"window-exchelearn-scorm2004": "SCORM 2004 (4th edition)", 
 	"window-exchelearn-cmi5": "xAPI/cmi5", 
-	"window-exchelearn-scorm12": "SCORM 1.2 (not recommended)", 
+	"window-exchelearn-scorm12": "SCORM 1.2", 
 	"window-exchelearn-button": "Export package", 
 	"window-exchelearn-error": "Error while exporting your package.",  
 	"window-exchelearn-ok": "Your packaget was exported. Please wait for the download to begin. You can also download the zip file from  the export folder of your TilBuci installation server.", 

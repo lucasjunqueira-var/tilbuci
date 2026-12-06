@@ -1578,7 +1578,7 @@ class ScriptParser {
                             GlobalPlayer.contraptions.soundPause();
                         }
                         return (true);
-                    case 'contraption.soudstop':
+                    case 'contraption.soundstop':
                         if (param.length > 0) {
                             GlobalPlayer.contraptions.soundStop(this.parseString(param[0]));
                         } else {

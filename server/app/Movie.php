@@ -2460,6 +2460,61 @@ class Movie extends BaseClass
                             $this->info['identify'] = false;
                             $this->info['vsgroups'] = '';
                             file_put_contents(('../../export/package-'.$movie.'/movie/'.$movie.'.movie/movie.json'), json_encode($this->info));
+                            // xml descriptor
+                            $class = [ ];
+                            if (is_file('../../export/package-'.$movie.'/movie/'.$movie.'.movie/elearning.json')) {
+                                $class = json_decode(file_get_contents('../../export/package-'.$movie.'/movie/'.$movie.'.movie/elearning.json'), true);
+                                if (json_last_error() != \JSON_ERROR_NONE) $class = [ ];
+                            }
+                            $xml = '<?xml version="1.0" encoding="UTF-8"?>';
+                            $coursepath = $this->conf['path'] . $this->info['id'] . '/';
+                            switch ($platform) {
+                                case 'scorm2004':
+                                    $xml .= '<manifest identifier="TILBUCI-SCORM-2004" version="1.0" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3" xmlns:imsss="http://www.imsglobal.org/xsd/imsss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd http://www.imsglobal.org/xsd/imsss imsss_v1p0.xsd"><metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>';
+                                    $xml .= '<organizations default="BR-COM-TILBUCI"><organization identifier="BR-COM-TILBUCI"><title>' . $this->info['title'] . '</title>';
+                                    foreach ($class as $cls) {
+                                        $xml .= '<item identifier="ITEM-' . $cls['sceneid'] . '" identifierref="SCO-' . $cls['sceneid'] . '" isvisible="true"><title>' . $cls['name'] . '</title></item>';
+                                    }
+                                    $xml .= '<imsss:sequencing><imsss:controlMode choice="true" choiceExit="true" flow="true" forwardOnly="false" useCurrentAttemptObjectiveInfo="true" useCurrentAttemptProgressInfo="true"/></imsss:sequencing></organization></organizations><resources>';
+                                    foreach ($class as $cls) {
+                                        $xml .= '<resource identifier="SCO-' . $cls['sceneid'] . '" type="webcontent" adlcp:scormType="sco" href="' . $cls['sceneid'] . '.html"><file href="' . $cls['sceneid'] . '.html"/><file href="tbel.js"/></resource>';
+                                    }
+                                    $xml .= '</resources></manifest>';
+                                    file_put_contents(('../../export/package-'.$movie.'/imsmanifest.xml'), $xml);
+                                    break;
+                                case 'cmi5':
+                                    $xml .= '<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">';
+                                    $xml .= '<course id="' . $coursepath . '"><title><langstring>' . $this->info['title'] . '</langstring></title><description><langstring>' . $this->info['description'] . '</langstring></description></course>';
+                                    foreach ($class as $cls) {
+                                        if ($cls['type'] == 'free') {
+                                            $xml .= '<au id="' . $coursepath . 'aus/' . $cls['sceneid'] . '" moveOn="NotApplicable" launchMethod="OwnWindow" activityType="http://adlnet.gov/expapi/activities/lesson"><title><langstring>' . $cls['name'] . '</langstring></title><description><langstring>' . $cls['description'] . '</langstring></description><url>' . $cls['sceneid'] . '.html</url></au>';
+                                        } else {
+                                            $xml .= '<au id="' . $coursepath . 'aus/' . $cls['sceneid'] . '" masteryScore="' . ($cls['score'] / 100) . '" moveOn="CompletedAndPassed" launchMethod="OwnWindow" activityType="http://adlnet.gov/expapi/activities/assessment"><title><langstring>' . $cls['name'] . '</langstring></title><description><langstring>' . $cls['description'] . '</langstring></description><url>' . $cls['sceneid'] . '.html</url></au>';
+                                        }   
+                                    }
+                                    $xml .= '</courseStructure>';
+                                    file_put_contents(('../../export/package-'.$movie.'/cmi5.xml'), $xml);
+                                    break;
+                                case 'scorm12':
+                                    $xml .= '<manifest identifier="TILBUCI-SCORM-1_2" version="1.2" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd"><metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>';
+                                    $xml .= '<organizations default="BR-COM-TILBUCI"><organization identifier="BR-COM-TILBUCI"><title>' . $this->info['title'] . '</title>';
+                                    foreach ($class as $cls) {
+                                        $xml .= '<item identifier="ITEM-' . $cls['sceneid'] . '" identifierref="SCO-' . $cls['sceneid'] . '" isvisible="true"><title>' . $cls['name'] . '</title></item>';
+                                    }
+                                    $xml .= '</organization></organizations><resources>';
+                                    foreach ($class as $cls) {
+                                        $xml .= '<resource identifier="SCO-' . $cls['sceneid'] . '" type="webcontent" adlcp:scormType="sco" href="' . $cls['sceneid'] . '.html"><file href="' . $cls['sceneid'] . '.html"/><file href="tbel.js"/></resource>';
+                                    }
+                                    $xml .= '</resources></manifest>';
+                                    file_put_contents(('../../export/package-'.$movie.'/imsmanifest.xml'), $xml);
+                                    break;
+                            }
+                            // activity scenes
+                            foreach ($class as $cls) {
+                                $acscene = str_replace('{ cut: 60 }', ('{ cut: ' . $cls['score'] . ' }'), $index);
+                                $acscene = str_replace('"scene": ""', ('"scene": "' . $cls['sceneid'] . '"'), $acscene);
+                                file_put_contents('../../export/package-'.$movie.'/' . $cls['sceneid'] . '.html', $acscene);
+                            }
                             // save zip
                             $zip = new \ZipArchive;
                             $zip->open('../../export/package-'.$movie.'.zip', \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
