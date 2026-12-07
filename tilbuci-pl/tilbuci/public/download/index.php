@@ -10,7 +10,7 @@
 /** CLASS DEFINITIONS **/
 chdir(__DIR__);
 require_once('../../app/Data.php');
-$data = new Data();
+$data = new Data;
 $prefix = preg_replace('/[^a-zA-Z0-9_]/', '', $data->conf['databasePrefix']);
 $movie = isset($_GET['movie']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['movie']) : '';
 $media = isset($_GET['media']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', $_GET['media']) : '';

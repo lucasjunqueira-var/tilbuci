@@ -1,6 +1,6 @@
 <?php
 // launcher version
-$version = 25;
+$version = 27;
 chdir(__DIR__);
 
 // running from launcher?
