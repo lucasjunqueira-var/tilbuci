@@ -12,7 +12,7 @@
 
 // version info
 $version = [
-    'num' => 26, 
+    'num' => 27, 
 ];
 chdir(__DIR__);
 
