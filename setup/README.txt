@@ -1,5 +1,5 @@
 TILBUCI INSTALLER/UPDATER
-version 26
+version 27
 
 Welcome to the TilBuci installer/updater. Please follow the instructions below carefully.
 

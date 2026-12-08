@@ -1,5 +1,5 @@
 INSERT INTO `{PR}tilbuci_config` (`cf_key`, `cf_value`) VALUES
-	('dbVersion', '26'),
+	('dbVersion', '27'),
 	('fpsMode', '30'),
 	('renderMode', 'webgl'),
 	('shareMode', 'never');

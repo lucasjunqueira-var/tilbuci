@@ -179,6 +179,7 @@ CREATE TABLE IF NOT EXISTS `{PR}tilbuci_movies` (
   `mv_strings` longtext DEFAULT NULL,
   `mv_encrypted` tinyint(4) NOT NULL DEFAULT 0,
   `mv_narrative` longtext DEFAULT NULL,
+  `mv_elearning` longtext DEFAULT NULL,
   PRIMARY KEY (`mv_id`),
   KEY `mv_title` (`mv_title`),
   KEY `mv_updated` (`mv_updated`),

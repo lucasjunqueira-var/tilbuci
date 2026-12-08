@@ -47,6 +47,7 @@ import com.tilbuci.ui.window.exchange.WindowExchangeWebsite;
 import com.tilbuci.ui.window.exchange.WindowExchangeIframe;
 import com.tilbuci.ui.window.exchange.WindowExchangePwa;
 import com.tilbuci.ui.window.exchange.WindowExchangeMakers;
+import com.tilbuci.ui.window.exchange.WindowExchangeElearn;
 import com.tilbuci.ui.window.exchange.WindowExchangePublish;
 import com.tilbuci.ui.window.exchange.WindowExchangeDesktop;
 import com.tilbuci.ui.window.exchange.WindowExchangeCordova;
@@ -120,6 +121,7 @@ import com.tilbuci.ui.window.movie.WindowMovieSequences;
 import com.tilbuci.ui.window.movie.WindowMovieSnippets;
 import com.tilbuci.ui.window.movie.WindowMovieRepublish;
 import com.tilbuci.ui.window.movie.WindowMovieQR;
+import com.tilbuci.ui.window.movie.WindowMovieElearn;
 import com.tilbuci.ui.window.movie.WindowMoviePlugins;
 import com.tilbuci.ui.window.movie.WindowMovieUsers;
 import com.tilbuci.ui.window.movie.WindowMovieRemove;
@@ -562,6 +564,9 @@ class Editor extends Drawer {
             case 'qr':
                 this.opened = false;
                 this.showWindow('qr');
+            case 'elearn':
+                this.opened = false;
+                this.showWindow('elearn');
             case 'notes':
                 this.opened = false;
                 this.showWindow('designnotes');
@@ -826,6 +831,9 @@ class Editor extends Drawer {
             case 'makers':
                 this.opened = false;
                 this.showWindow('exchangemakers');
+            case 'elearn':
+                this.opened = false;
+                this.showWindow('exchangeelearn');
             case 'menu-close':
                 this.opened = false;
             case 'window-notes':
@@ -2490,6 +2498,7 @@ class Editor extends Drawer {
                 case 'snippets': this._windows['snippets'] = new WindowMovieSnippets(actionMovie);
                 case 'republish': this._windows['republish'] = new WindowMovieRepublish(actionMovie);
                 case 'qr': this._windows['qr'] = new WindowMovieQR(actionMovie);
+                case 'elearn': this._windows['elearn'] = new WindowMovieElearn(actionMovie);
                 case 'usermovie': this._windows['usermovie'] = new WindowMovieUsers(actionMovie);
                 case 'removemovie': this._windows['removemovie'] = new WindowMovieRemove(actionMovie);
                 case 'pluginmovie': this._windows['pluginmovie'] = new WindowMoviePlugins(actionMovie);
@@ -2513,6 +2522,7 @@ class Editor extends Drawer {
                 case 'exchangedesk': this._windows['exchangedesk'] = new WindowExchangeDesktop(actionExchange);
                 case 'exchangecord': this._windows['exchangecord'] = new WindowExchangeCordova(actionExchange);
                 case 'exchangemakers': this._windows['exchangemakers'] = new WindowExchangeMakers(actionExchange);
+                case 'exchangeelearn': this._windows['exchangeelearn'] = new WindowExchangeElearn(actionExchange);
 
                 case 'mediacollection': this._windows['mediacollection'] = new WindowCollections(actionMedia);
                 case 'mediacollectionadd': this._windows['mediacollectionadd'] = new WindowCollectionsAdd(actionMedia);

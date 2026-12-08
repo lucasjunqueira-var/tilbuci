@@ -938,7 +938,7 @@ ApplicationMain.main = function() {
 };
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
-	app.meta.h["build"] = "167";
+	app.meta.h["build"] = "174";
 	app.meta.h["company"] = "VAR";
 	app.meta.h["file"] = "TilBuci";
 	app.meta.h["name"] = "TilBuci";
@@ -7990,6 +7990,10 @@ com_tilbuci_Editor.prototype = $extend(feathers_controls_Drawer.prototype,{
 	}
 	,actionMenuMovie: function(ac) {
 		switch(ac) {
+		case "elearn":
+			this.set_opened(false);
+			this.showWindow("elearn");
+			break;
 		case "menu-close":
 			this.set_opened(false);
 			break;
@@ -8283,6 +8287,10 @@ com_tilbuci_Editor.prototype = $extend(feathers_controls_Drawer.prototype,{
 		case "desktop":
 			this.set_opened(false);
 			this.showWindow("exchangedesk");
+			break;
+		case "elearn":
+			this.set_opened(false);
+			this.showWindow("exchangeelearn");
 			break;
 		case "export":
 			this.set_opened(false);
@@ -10108,6 +10116,11 @@ com_tilbuci_Editor.prototype = $extend(feathers_controls_Drawer.prototype,{
 				var v = new com_tilbuci_ui_window_scene_WindowSceneDflow($bind(this,this.actionScene));
 				this1.h["dflowscene"] = v;
 				break;
+			case "elearn":
+				var this1 = this._windows;
+				var v = new com_tilbuci_ui_window_movie_WindowMovieElearn($bind(this,this.actionMovie));
+				this1.h["elearn"] = v;
+				break;
 			case "exchangecord":
 				var this1 = this._windows;
 				var v = new com_tilbuci_ui_window_exchange_WindowExchangeCordova($bind(this,this.actionExchange));
@@ -10117,6 +10130,11 @@ com_tilbuci_Editor.prototype = $extend(feathers_controls_Drawer.prototype,{
 				var this1 = this._windows;
 				var v = new com_tilbuci_ui_window_exchange_WindowExchangeDesktop($bind(this,this.actionExchange));
 				this1.h["exchangedesk"] = v;
+				break;
+			case "exchangeelearn":
+				var this1 = this._windows;
+				var v = new com_tilbuci_ui_window_exchange_WindowExchangeElearn($bind(this,this.actionExchange));
+				this1.h["exchangeelearn"] = v;
 				break;
 			case "exchangeexport":
 				var this1 = this._windows;
@@ -35297,6 +35315,7 @@ var com_tilbuci_script_ActionInfo = function() {
 	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acbsystem-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-run"), a : "run", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-run-p1"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p2"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p3"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p4"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p5"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p6"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p7"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-run-p8"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-snippetsload"), a : "snippets.load", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-snippetsload-p1"), v : ""}], e : ["success","error"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-snippetsunload"), a : "snippets.unload", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-snippetsunload-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemfullscreen"), a : "system.fullscreen", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemopenembed"), a : "system.openembed", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemopenembed-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedshow"), a : "system.embedshow", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedshow-p1"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedshow-p2"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedshow-p3"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedshow-p4"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedshow-p5"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemembedtab"), a : "system.embedtab", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemembedtab-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemcloseembed"), a : "system.closeembed", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedplace"), a : "system.embedplace", p : [{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedplace-p1"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedplace-p2"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedplace-p3"), v : ""},{ t : "f", n : com_tilbuci_data_Global.ln.get("acinfo-systemsembedplace-p4"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemembedreset"), a : "system.embedreset", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemopenurl"), a : "system.openurl", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemopenurl-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemcopytext"), a : "system.copytext", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemcopytext-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifhorizontal"), a : "system.ifhorizontal", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifvertical"), a : "system.ifvertical", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifwebsite"), a : "system.ifwebsite", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifpwa"), a : "system.ifpwa", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifpwainstalled"), a : "system.ifpwainstalled", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifdesktop"), a : "system.ifdesktop", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifmobile"), a : "system.ifmobile", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifpublish"), a : "system.ifpublish", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemifplayer"), a : "system.ifplayer", p : [], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemvisitoringroup"), a : "system.visitoringroup", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemvisitoringroup-p1"), v : ""}], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemlogout"), a : "system.logout", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemsendevent"), a : "system.sendevent", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemsendevent-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemsetkftime"), a : "system.setkftime", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-systemsetkftime-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemcalljs"), a : "system.calljs", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-systemcalljs-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemgetqr"), a : "system.getqr", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-systemgetqr-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-systemgetqr-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-systemgetqr-p3"), v : ""}], e : ["complete"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-systemcloseqr"), a : "system.closeqr", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-cssset"), a : "css.set", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-cssset-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-cssclear"), a : "css.clear", p : [], e : []}]));
 	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acbtimer-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-timerset"), a : "timer.set", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-timerset-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-timerset-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-timerset-p3"), v : ""}], e : ["tick","end"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-timerclear"), a : "timer.clear", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-timerclear-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-timerclearall"), a : "timer.clearall", p : [], e : []}]));
 	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acbreplace-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-replaceorigin"), a : "replace.origin", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replaceorigin-p1"), v : "origins"}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-replacesetstring"), a : "replace.setstring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replacesetstring-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replacesetstring-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-replacesetfile"), a : "replace.setfile", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replacesetfile-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replacesetfile-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-replaceclearstring"), a : "replace.clearstring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replaceclearstring-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-replaceclearfile"), a : "replace.clearfile", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-replaceclearfile-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-replaceclearallstrings"), a : "replace.clearallstrings", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-replaceclearallfiles"), a : "replace.clearallfiles", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-ifreplacestringset"), a : "if.replacestringset", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-ifreplacestringset-p1"), v : ""}], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-ifreplacefileset"), a : "if.replacefileset", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-ifreplacefileset-p1"), v : ""}], e : ["then","else"]}]));
+	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acelearning-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-acelarnrestarttime"), a : "elearning.restarttime", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-acelarnpausetime"), a : "elearning.pausetime", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-acelarnresumetime"), a : "elearning.resumetime", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-acelarnfinishfree"), a : "elearning.finishfree", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-acelarnfinishtracked"), a : "elearning.finishtracked", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-acelarnfinishtracked-p1"), v : ""}], e : []}]));
 	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acbcontraptions-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-showmessage"), a : "contraption.message", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmessage-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmessage-p2"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmessage-p3"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmessage-p4"), v : ""}], e : ["select"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-hidemessage"), a : "contraption.messagehide", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-showmenu"), a : "contraption.menu", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmenu-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmenu-p2"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmenu-p3"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showmenu-p4"), v : "placement"},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-showmenu-p5"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-showmenu-p6"), v : ""}], e : ["select"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-hidemenu"), a : "contraption.menuhide", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-showcover"), a : "contraption.cover", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showcover-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-hidecover"), a : "contraption.coverhide", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-showbg"), a : "contraption.background", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showbg-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-hidebg"), a : "contraption.backgroundhide", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-showloading"), a : "contraption.showloading", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-hideloading"), a : "contraption.hideloading", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-musicplay"), a : "contraption.musicplay", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-musicplay-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-musicpause"), a : "contraption.musicpause", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-musicstop"), a : "contraption.musicstop", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-musicvolume"), a : "contraption.musicvolume", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-musicvolume-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-soundplay"), a : "contraption.soundplay", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-soundplay-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-soundpause"), a : "contraption.soundpause", p : [{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-soundpause-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-soundstop"), a : "contraption.soundstop", p : [{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-soundstop-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-soundvolume"), a : "contraption.soundvolume", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-soundvolume-p1"), v : ""},{ t : "e", n : com_tilbuci_data_Global.ln.get("acinfo-soundvolume-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-showform"), a : "contraption.form", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showform-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-showform-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-showform-p3"), v : ""}], e : ["ok","cancel"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-setformvalue"), a : "contraption.formvalue", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-setformvalue-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-setformvalue-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-setformstepper"), a : "contraption.formsetstepper", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-setformstepper-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-setformstepper-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-setformstepper-p3"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-setformstepper-p4"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-hideform"), a : "contraption.formhide", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-showinterf"), a : "contraption.interface", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-showinterf-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-showinterf-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-showinterf-p3"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-hideinterf"), a : "contraption.interfacehide", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-hideinterf-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-hideallinterf"), a : "contraption.interfacehideall", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-interftext"), a : "contraption.interfacetext", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interftext-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interftext-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-interfframe"), a : "contraption.interfaceanimframe", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interfframe-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-interfframe-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-interfplay"), a : "contraption.interfaceanimplay", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interfplay-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-interfpause"), a : "contraption.interfaceanimpause", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interfpause-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-interfpbinst"), a : "contraption.interfacepbinstance", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interfpbinst-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interfpbinst-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-interfpbscene"), a : "contraption.interfacepbscene", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-interfpbscene-p1"), v : ""}], e : []}]));
 	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acbnarrative-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-invshow"), a : "inventory.show", p : [], e : ["complete"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-invclose"), a : "inventory.close", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invaddkey"), a : "inventory.addkeyitem", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invaddkey-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invremkey"), a : "inventory.removekeyitem", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invremkey-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invclearkey"), a : "inventory.clearkeyitems", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invhaskey"), a : "inventory.haskeyitem", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invhaskey-p1"), v : ""}], e : ["then","else"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-invaddcons"), a : "inventory.addconsumable", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invaddcons-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-invaddcons-p2"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invremcons"), a : "inventory.removeconsumable", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invremcons-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invconsume"), a : "inventory.consumeitem", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invconsume-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invclearcons"), a : "inventory.clearconsumables", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invtostring"), a : "inventory.tostring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invtostring-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invfromstring"), a : "inventory.fromstring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invfromstring-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invtostringk"), a : "inventory.keytostring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invtostringk-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invfromstringk"), a : "inventory.keyfromstring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invfromstringk-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invtostringc"), a : "inventory.constostring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invtostringc-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-invfromstringc"), a : "inventory.consfromstring", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-invfromstringc-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-battleshow"), a : "battle.show", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-battleshow-p1"), v : ""},{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-battleshow-p2"), v : ""}], e : ["win","loose"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-battleclose"), a : "battle.close", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-battlesetattr"), a : "battle.setattribute", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetattr-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetattr-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetattr-p3"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetattr-p4"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-battlesetoppo"), a : "battle.setopponent", p : [{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetoppo-p1"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetoppo-p2"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetoppo-p3"), v : ""},{ t : "i", n : com_tilbuci_data_Global.ln.get("acinfo-battlesetoppo-p4"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-diagloadgroup"), a : "dialogue.loadgroup", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-diagloadgroup-p1"), v : ""}], e : ["success","error"]},{ n : com_tilbuci_data_Global.ln.get("acinfo-diagstart"), a : "dialogue.start", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-diagstart-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-diagnext"), a : "dialogue.next", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-diagprevious"), a : "dialogue.previous", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-diaglast"), a : "dialogue.last", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-diagfirst"), a : "dialogue.first", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-diagclose"), a : "dialogue.close", p : [], e : []}]));
 	this.groups.push(new com_tilbuci_script_ActionInfoGroup(com_tilbuci_data_Global.ln.get("window-acbaccesibility-title"),[{ n : com_tilbuci_data_Global.ln.get("acinfo-accesssetdescription"), a : "accessibility.setdescription", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-accesssetdescription-p1"), v : ""}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-accesschangeshader"), a : "accessibility.changeshader", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-accesssetshader"), a : "accessibility.setshader", p : [{ t : "s", n : com_tilbuci_data_Global.ln.get("acinfo-accesssetshader-p1"), v : "shader"}], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-accessfocuson"), a : "accessibility.focuson", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-accessfocusoff"), a : "accessibility.focusoff", p : [], e : []},{ n : com_tilbuci_data_Global.ln.get("acinfo-accessfocusswitch"), a : "accessibility.focusswitch", p : [], e : []}]));
@@ -38563,13 +38582,6 @@ com_tilbuci_script_ScriptParser.prototype = {
 				case "contraption.showloading":
 					com_tilbuci_data_GlobalPlayer.contraptions.showLoadingIc();
 					return true;
-				case "contraption.soudstop":
-					if(param.length > 0) {
-						com_tilbuci_data_GlobalPlayer.contraptions.soundStop(this.parseString(param[0]));
-					} else {
-						com_tilbuci_data_GlobalPlayer.contraptions.soundStop();
-					}
-					return true;
 				case "contraption.soundpause":
 					if(param.length > 0) {
 						com_tilbuci_data_GlobalPlayer.contraptions.soundPause(this.parseString(param[0]));
@@ -38584,6 +38596,13 @@ com_tilbuci_script_ScriptParser.prototype = {
 						return false;
 					}
 					break;
+				case "contraption.soundstop":
+					if(param.length > 0) {
+						com_tilbuci_data_GlobalPlayer.contraptions.soundStop(this.parseString(param[0]));
+					} else {
+						com_tilbuci_data_GlobalPlayer.contraptions.soundStop();
+					}
+					return true;
 				case "contraption.soundvolume":
 					if(param.length > 1) {
 						com_tilbuci_data_GlobalPlayer.contraptions.soundVolume(this.parseInt(param[0]),this.parseString(param[1]));
@@ -39166,6 +39185,53 @@ com_tilbuci_script_ScriptParser.prototype = {
 						}
 					}
 					break;
+				case "elearning.finishfree":
+					if(typeof tbel_finish === 'function') {
+						tbel_finish();
+					} else {
+						haxe_Log.trace("E-learning: free actitivity finished",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 3420, className : "com.tilbuci.script.ScriptParser", methodName : "exec"});
+					}
+					return true;
+				case "elearning.finishtracked":
+					if(param.length >= 1) {
+						var score = this.parseInt(param[0]);
+						if(score < 0) {
+							score = 0;
+						}
+						if(score > 100) {
+							score = 100;
+						}
+						if(typeof tbel_send === 'function') {
+							tbel_send(score);
+						} else {
+							haxe_Log.trace("E-learning: tracked actitivity finished with score ",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 3431, className : "com.tilbuci.script.ScriptParser", methodName : "exec", customParams : [score]});
+						}
+						return true;
+					} else {
+						return false;
+					}
+					break;
+				case "elearning.pausetime":
+					if(typeof tbel_pausetime === 'function') {
+						tbel_pausetime();
+					} else {
+						haxe_Log.trace("E-learning: time count paused",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 3406, className : "com.tilbuci.script.ScriptParser", methodName : "exec"});
+					}
+					return true;
+				case "elearning.restarttime":
+					if(typeof tbel_restarttime === 'function') {
+						tbel_restarttime();
+					} else {
+						haxe_Log.trace("E-learning: time count restarted",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 3399, className : "com.tilbuci.script.ScriptParser", methodName : "exec"});
+					}
+					return true;
+				case "elearning.resumetime":
+					if(typeof tbel_resumetime === 'function') {
+						tbel_resumetime();
+					} else {
+						haxe_Log.trace("E-learning: time count resumed",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 3413, className : "com.tilbuci.script.ScriptParser", methodName : "exec"});
+					}
+					return true;
 				case "float.abs":
 					if(param.length > 1) {
 						var this1 = this._floats;
@@ -42897,14 +42963,14 @@ com_tilbuci_script_ScriptParser.prototype = {
 		if(typeof TBShowtime_Event === 'function') {
 			TBShowtime_Event(movie, name, data);
 		} else {
-			haxe_Log.trace("Showtime event:",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 5378, className : "com.tilbuci.script.ScriptParser", methodName : "TBShowtime_Event_Call", customParams : [data]});
+			haxe_Log.trace("Showtime event:",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 5422, className : "com.tilbuci.script.ScriptParser", methodName : "TBShowtime_Event_Call", customParams : [data]});
 		}
 	}
 	,TBShowtime_Hardware_Call: function(data) {
 		if(typeof TBShowtime_Hardware === 'function') {
 			TBShowtime_Hardware(data);
 		} else {
-			haxe_Log.trace("Showtime hardware call:",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 5390, className : "com.tilbuci.script.ScriptParser", methodName : "TBShowtime_Hardware_Call", customParams : [data]});
+			haxe_Log.trace("Showtime hardware call:",{ fileName : "Source/com/tilbuci/script/ScriptParser.hx", lineNumber : 5434, className : "com.tilbuci.script.ScriptParser", methodName : "TBShowtime_Hardware_Call", customParams : [data]});
 		}
 	}
 	,__class__: com_tilbuci_script_ScriptParser
@@ -60855,7 +60921,14 @@ com_tilbuci_ui_component_WindowBlockEdit.prototype = $extend(com_tilbuci_ui_wind
 							break;
 						case "f":
 							if(HxOverrides.substr(vali,0,1) != "#") {
-								if(parseFloat(vali) == null || parseFloat(vali) == NaN) {
+								var tmp;
+								if(parseFloat(vali) != null) {
+									var f = parseFloat(vali);
+									tmp = isNaN(f);
+								} else {
+									tmp = true;
+								}
+								if(tmp) {
 									ok = false;
 									com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("acblock-errortitle"),com_tilbuci_data_Global.ln.get("acblock-paramtype") + this._acinfo.p[i].n + com_tilbuci_data_Global.ln.get("acblock-paramfloat"),480,180,com_tilbuci_data_Global.ln.get("default-ok"));
 								}
@@ -60863,7 +60936,14 @@ com_tilbuci_ui_component_WindowBlockEdit.prototype = $extend(com_tilbuci_ui_wind
 							break;
 						case "i":
 							if(HxOverrides.substr(vali,0,1) != "#") {
-								if(parseFloat(vali) == null || parseFloat(vali) == NaN) {
+								var tmp1;
+								if(parseFloat(vali) != null) {
+									var f1 = parseFloat(vali);
+									tmp1 = isNaN(f1);
+								} else {
+									tmp1 = true;
+								}
+								if(tmp1) {
 									ok = false;
 									com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("acblock-errortitle"),com_tilbuci_data_Global.ln.get("acblock-paramtype") + this._acinfo.p[i].n + com_tilbuci_data_Global.ln.get("acblock-paramint"),480,180,com_tilbuci_data_Global.ln.get("default-ok"));
 								}
@@ -60891,6 +60971,7 @@ com_tilbuci_ui_component_WindowBlockEdit.prototype = $extend(com_tilbuci_ui_wind
 				}
 			}
 		}
+		haxe_Log.trace("ok depois dos is",{ fileName : "Source/com/tilbuci/ui/component/WindowBlockEdit.hx", lineNumber : 401, className : "com.tilbuci.ui.component.WindowBlockEdit", methodName : "onClick", customParams : [ok]});
 		if(ok) {
 			if(this._blac != null) {
 				this._blac.param = param;
@@ -61369,6 +61450,7 @@ var com_tilbuci_ui_menu_MenuExchange = function(ac) {
 	this.addButton("btDesktop",com_tilbuci_data_Global.ln.get("menu-exchange-desktop"),$bind(this,this.onDesktop));
 	this.addButton("btCordova",com_tilbuci_data_Global.ln.get("menu-exchange-cordova"),$bind(this,this.onCordova));
 	this.addButton("btMakers",com_tilbuci_data_Global.ln.get("menu-exchange-makers"),$bind(this,this.onMakers));
+	this.addButton("btElearn",com_tilbuci_data_Global.ln.get("menu-exchange-elearn"),$bind(this,this.onElearn));
 	this.ui.createSpacer("managecol",5,false,this._holder);
 	this.addButton("btImport",com_tilbuci_data_Global.ln.get("menu-exchange-import"),$bind(this,this.onImport));
 };
@@ -61401,6 +61483,8 @@ com_tilbuci_ui_menu_MenuExchange.prototype = $extend(com_tilbuci_ui_menu_DrawerM
 			this.ui.buttons.h["btCordova"].set_toolTip(null);
 			this.ui.buttons.h["btMakers"].set_enabled(true);
 			this.ui.buttons.h["btMakers"].set_toolTip(null);
+			this.ui.buttons.h["btElearn"].set_enabled(true);
+			this.ui.buttons.h["btElearn"].set_toolTip(null);
 		} else {
 			this.ui.buttons.h["btExport"].set_enabled(false);
 			this.ui.buttons.h["btIframe"].set_enabled(false);
@@ -61417,6 +61501,8 @@ com_tilbuci_ui_menu_MenuExchange.prototype = $extend(com_tilbuci_ui_menu_DrawerM
 			this.ui.buttons.h["btCordova"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovieowner"));
 			this.ui.buttons.h["btMakers"].set_enabled(false);
 			this.ui.buttons.h["btMakers"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovieowner"));
+			this.ui.buttons.h["btElearn"].set_enabled(false);
+			this.ui.buttons.h["btElearn"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovieowner"));
 		}
 	}
 	,kill: function() {
@@ -61445,6 +61531,9 @@ com_tilbuci_ui_menu_MenuExchange.prototype = $extend(com_tilbuci_ui_menu_DrawerM
 	}
 	,onMakers: function(evt) {
 		this._ac("makers");
+	}
+	,onElearn: function(evt) {
+		this._ac("elearn");
 	}
 	,onImport: function(evt) {
 		this._ac("import");
@@ -61619,16 +61708,20 @@ com_tilbuci_ui_menu_MenuMedia.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 var com_tilbuci_ui_menu_MenuMovie = function(ac) {
 	com_tilbuci_ui_menu_DrawerMenu.call(this,ac,com_tilbuci_data_Global.ln.get("menu-movie-title"));
 	this.addButton("btNew",com_tilbuci_data_Global.ln.get("menu-movie-new"),$bind(this,this.onNew));
-	this.addButton("btOpen",com_tilbuci_data_Global.ln.get("menu-movie-open"),$bind(this,this.onOpen));
-	this.addButton("btProperties",com_tilbuci_data_Global.ln.get("menu-movie-properties"),$bind(this,this.onProp));
 	this.addButton("btNewPDF",com_tilbuci_data_Global.ln.get("menu-movie-newpdf"),$bind(this,this.onNewPDF));
+	this.addButton("btOpen",com_tilbuci_data_Global.ln.get("menu-movie-open"),$bind(this,this.onOpen));
+	this.ui.createSpacer("btOpen",5,false,this._holder);
+	this.addButton("btProperties",com_tilbuci_data_Global.ln.get("menu-movie-properties"),$bind(this,this.onProp));
 	this.addButton("btUsers",com_tilbuci_data_Global.ln.get("menu-movie-users"),$bind(this,this.onUsers));
-	this.addButton("btRemove",com_tilbuci_data_Global.ln.get("menu-movie-remove"),$bind(this,this.onRemove));
 	this.addButton("btNavigation",com_tilbuci_data_Global.ln.get("menu-movie-navigation"),$bind(this,this.onNavigation));
 	this.addButton("btSnippets",com_tilbuci_data_Global.ln.get("menu-movie-snippets"),$bind(this,this.onSnippets));
 	this.addButton("btRepublish",com_tilbuci_data_Global.ln.get("menu-movie-republish"),$bind(this,this.onRepublish));
 	this.addButton("btNotes",com_tilbuci_data_Global.ln.get("menu-movie-notes"),$bind(this,this.onNotes));
 	this.addButton("btQR",com_tilbuci_data_Global.ln.get("menu-movie-qr"),$bind(this,this.onQR));
+	this.addButton("btElearn",com_tilbuci_data_Global.ln.get("menu-movie-elearn"),$bind(this,this.onElearn));
+	this.ui.createSpacer("btElearn",5,false,this._holder);
+	this.addButton("btRemove",com_tilbuci_data_Global.ln.get("menu-movie-remove"),$bind(this,this.onRemove));
+	this.ui.createSpacer("btRemove",5,false,this._holder);
 	this.addButton("btPlayer",com_tilbuci_data_Global.ln.get("menu-movie-player"),$bind(this,this.onPlayer));
 };
 $hxClasses["com.tilbuci.ui.menu.MenuMovie"] = com_tilbuci_ui_menu_MenuMovie;
@@ -61674,6 +61767,8 @@ com_tilbuci_ui_menu_MenuMovie.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 			this.ui.buttons.h["btRepublish"].set_toolTip(null);
 			this.ui.buttons.h["btQR"].set_enabled(true);
 			this.ui.buttons.h["btQR"].set_toolTip(null);
+			this.ui.buttons.h["btElearn"].set_enabled(true);
+			this.ui.buttons.h["btElearn"].set_toolTip(null);
 		} else {
 			if(com_tilbuci_data_Global.ws.get_level() <= 50) {
 				this.ui.buttons.h["btRemove"].set_enabled(true);
@@ -61698,6 +61793,8 @@ com_tilbuci_ui_menu_MenuMovie.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 			this.ui.buttons.h["btRepublish"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovie"));
 			this.ui.buttons.h["btQR"].set_enabled(false);
 			this.ui.buttons.h["btQR"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovie"));
+			this.ui.buttons.h["btElearn"].set_enabled(false);
+			this.ui.buttons.h["btElearn"].set_toolTip(com_tilbuci_data_Global.ln.get("tooltip-movie-nomovie"));
 		}
 	}
 	,kill: function() {
@@ -61735,6 +61832,9 @@ com_tilbuci_ui_menu_MenuMovie.prototype = $extend(com_tilbuci_ui_menu_DrawerMenu
 	}
 	,onQR: function(evt) {
 		this._ac("qr");
+	}
+	,onElearn: function(evt) {
+		this._ac("elearn");
 	}
 	,onPlayer: function(evt) {
 		var request = new openfl_net_URLRequest(com_tilbuci_data_GlobalPlayer.base + "app/?mv=" + com_tilbuci_data_GlobalPlayer.movie.get_mvId());
@@ -67111,6 +67211,53 @@ com_tilbuci_ui_window_exchange_WindowExchangeDesktop.prototype = $extend(com_til
 	}
 	,__class__: com_tilbuci_ui_window_exchange_WindowExchangeDesktop
 });
+var com_tilbuci_ui_window_exchange_WindowExchangeElearn = function(ac) {
+	com_tilbuci_ui_window_PopupWindow.call(this,ac,com_tilbuci_data_Global.ln.get("window-exchelearn-title"),1000,com_tilbuci_ui_base_InterfaceFactory.pickValue(220,240),false,true,true);
+};
+$hxClasses["com.tilbuci.ui.window.exchange.WindowExchangeElearn"] = com_tilbuci_ui_window_exchange_WindowExchangeElearn;
+com_tilbuci_ui_window_exchange_WindowExchangeElearn.__name__ = "com.tilbuci.ui.window.exchange.WindowExchangeElearn";
+com_tilbuci_ui_window_exchange_WindowExchangeElearn.__super__ = com_tilbuci_ui_window_PopupWindow;
+com_tilbuci_ui_window_exchange_WindowExchangeElearn.prototype = $extend(com_tilbuci_ui_window_PopupWindow.prototype,{
+	startInterface: function(evt) {
+		var tmp = com_tilbuci_data_Global.ln.get("window-exchelearn-title");
+		var tmp1 = this.ui;
+		var tmp2 = { tp : "Label", id : "about", tx : com_tilbuci_data_Global.ln.get("window-exchelearn-about"), vr : ""};
+		var tmp3 = { tp : "Label", id : "platform", tx : com_tilbuci_data_Global.ln.get("window-exchelearn-platform"), vr : ""};
+		var tmp4 = { tp : "Select", id : "platform", vl : [{ text : com_tilbuci_data_Global.ln.get("window-exchelearn-scorm2004"), value : "scorm2004"},{ text : com_tilbuci_data_Global.ln.get("window-exchelearn-cmi5"), value : "cmi5"},{ text : com_tilbuci_data_Global.ln.get("window-exchelearn-scorm12"), value : "scorm12"}], sl : "scorm2004"};
+		var tmp5 = com_tilbuci_data_Global.ln.get("window-exchelearn-button");
+		this.addForm(tmp,tmp1.forge("pwa",[tmp2,tmp3,tmp4,{ tp : "Spacer", id : "export", ht : 20},{ tp : "Button", id : "export", tx : tmp5, ac : $bind(this,this.onExport)}]));
+		this.ui.labels.h["about"].set_wordWrap(true);
+		com_tilbuci_ui_window_PopupWindow.prototype.startInterface.call(this);
+	}
+	,acStart: function() {
+		this.ui.setSelectValue("platform","scorm2004");
+	}
+	,onExport: function(evt) {
+		var tmp = com_tilbuci_data_Global.ws;
+		var _g = new haxe_ds_StringMap();
+		var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+		_g.h["movie"] = value;
+		var value = this.ui.selects.h["platform"].get_selectedItem().value;
+		_g.h["platform"] = value;
+		tmp.send("Movie/ExportElearn",_g,$bind(this,this.onExportReturn));
+	}
+	,onExportReturn: function(ok,ld) {
+		if(!ok) {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-exchelearn-title"),com_tilbuci_data_Global.ln.get("window-exchelearn-error"),300,180,this.stage);
+		} else if(ld.map.h["e"] != 0) {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-exchelearn-title"),com_tilbuci_data_Global.ln.get("window-exchelearn-error"),300,180,this.stage);
+		} else {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-exchelearn-title"),com_tilbuci_data_Global.ln.get("window-exchelearn-ok"),320,200,this.stage);
+			var tmp = com_tilbuci_data_Global.ws;
+			var _g = new haxe_ds_StringMap();
+			_g.h["file"] = "elearn";
+			var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+			_g.h["movie"] = value;
+			tmp.download(_g);
+		}
+	}
+	,__class__: com_tilbuci_ui_window_exchange_WindowExchangeElearn
+});
 var com_tilbuci_ui_window_exchange_WindowExchangeExport = function(ac) {
 	com_tilbuci_ui_window_PopupWindow.call(this,ac,com_tilbuci_data_Global.ln.get("window-exchexport-title"),800,com_tilbuci_ui_base_InterfaceFactory.pickValue(180,200),false,true,true);
 };
@@ -70709,6 +70856,278 @@ com_tilbuci_ui_window_media_WindowTimedAction.prototype = $extend(com_tilbuci_ui
 		}
 	}
 	,__class__: com_tilbuci_ui_window_media_WindowTimedAction
+});
+var com_tilbuci_ui_window_movie_WindowMovieElearn = function(ac) {
+	this._act = [];
+	com_tilbuci_ui_window_PopupWindow.call(this,ac,com_tilbuci_data_Global.ln.get("window-movieelearn-title"),800,com_tilbuci_ui_base_InterfaceFactory.pickValue(630,690),false,true,true);
+};
+$hxClasses["com.tilbuci.ui.window.movie.WindowMovieElearn"] = com_tilbuci_ui_window_movie_WindowMovieElearn;
+com_tilbuci_ui_window_movie_WindowMovieElearn.__name__ = "com.tilbuci.ui.window.movie.WindowMovieElearn";
+com_tilbuci_ui_window_movie_WindowMovieElearn.__super__ = com_tilbuci_ui_window_PopupWindow;
+com_tilbuci_ui_window_movie_WindowMovieElearn.prototype = $extend(com_tilbuci_ui_window_PopupWindow.prototype,{
+	_act: null
+	,startInterface: function(evt) {
+		var order = this.ui.createHContainer("order");
+		order.addChild(new com_tilbuci_ui_component_IDButton("orderup",$bind(this,this.onUp),null,com_tilbuci_statictools_Assets.getBitmapData("btUp"),false));
+		order.addChild(new com_tilbuci_ui_component_IDButton("orderdown",$bind(this,this.onDown),null,com_tilbuci_statictools_Assets.getBitmapData("btDown"),false));
+		order.setWidth(360);
+		var tmp = com_tilbuci_data_Global.ln.get("window-movieseq-title");
+		var tmp1 = this.ui;
+		var tmp2 = this.ui;
+		var tmp3 = { tp : "Label", id : "activities", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-activities"), vr : ""};
+		var tmp4 = { tp : "Button", id : "load", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-load"), ac : $bind(this,this.onLoad)};
+		var tmp5 = { tp : "Button", id : "remove", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-remove"), ac : $bind(this,this.onRemove)};
+		var tmp6 = com_tilbuci_data_Global.ln.get("window-movieelearn-about");
+		var tmp7 = tmp2.forge("leftcol",[tmp3,{ tp : "List", id : "activities", vl : [], sl : null, ht : 300},{ tp : "Custom", cont : order},{ tp : "Spacer", id : "order", ht : 10, ln : false},tmp4,tmp5,{ tp : "Spacer", id : "order", ht : 5, ln : false},{ tp : "Label", id : "about", tx : tmp6, vr : feathers_controls_Label.VARIANT_DETAIL}]);
+		var tmp2 = this.ui;
+		var tmp3 = { tp : "Label", id : "properties", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-properties"), vr : ""};
+		var tmp4 = { tp : "Label", id : "name", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-name"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp5 = { tp : "Label", id : "description", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-description"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp6 = { tp : "Label", id : "scene", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-scene"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp8 = { tp : "Label", id : "type", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-type"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp9 = { tp : "Select", id : "type", vl : [{ text : com_tilbuci_data_Global.ln.get("window-movieelearn-tracked"), value : "tracked"},{ text : com_tilbuci_data_Global.ln.get("window-movieelearn-free"), value : "free"}], sl : "tracked"};
+		var tmp10 = { tp : "Label", id : "score", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-score"), vr : feathers_controls_Label.VARIANT_DETAIL};
+		var tmp11 = { tp : "Button", id : "add", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-add"), ac : $bind(this,this.onAdd)};
+		var tmp12 = com_tilbuci_data_Global.ln.get("window-movieelearn-update");
+		this.addForm(tmp,tmp1.createColumnHolder("columns",tmp7,tmp2.forge("rightcol",[tmp3,tmp4,{ tp : "TInput", id : "name", vl : "", vr : ""},tmp5,{ tp : "TInput", id : "description", vl : "", vr : ""},tmp6,{ tp : "Select", id : "scene", vl : [], sl : ""},tmp8,tmp9,tmp10,{ tp : "Numeric", id : "score", mn : 0, mx : 100, vl : 60, st : 1},{ tp : "Spacer", id : "add", ht : 10, ln : false},tmp11,{ tp : "Button", id : "update", tx : tmp12, ac : $bind(this,this.onUpdate)}]),this.ui.forge("bottom",[{ tp : "Button", id : "create", tx : com_tilbuci_data_Global.ln.get("window-movieelearn-save"), ac : $bind(this,this.onSave)}]),530));
+		this.ui.listDbClick("activities",$bind(this,this.onLoad));
+		this.ui.labels.h["about"].set_wordWrap(true);
+		com_tilbuci_ui_window_PopupWindow.prototype.startInterface.call(this);
+	}
+	,kill: function() {
+		com_tilbuci_ui_window_PopupWindow.prototype.kill.call(this);
+	}
+	,acStart: function() {
+		this.ui.setListValues("activities",[]);
+		this.ui.setSelectOptions("scene",[]);
+		this.ui.setSelectValue("type","tracked");
+		var tmp = com_tilbuci_data_Global.ws;
+		var _g = new haxe_ds_StringMap();
+		var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+		_g.h["movie"] = value;
+		tmp.send("Scene/List",_g,$bind(this,this.onList));
+	}
+	,onUp: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			var index = this.ui.lists.h["activities"].get_selectedIndex();
+			if(index > 0) {
+				var val = this.ui.lists.h["activities"].get_dataProvider().get(index).value;
+				var newact = [];
+				var _g = 0;
+				var _g1 = this.ui.lists.h["activities"].get_dataProvider().get_length();
+				while(_g < _g1) {
+					var n = _g++;
+					if(n == index - 1) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(index).value);
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+					} else if(n != index) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+					}
+				}
+				while(this._act.length > 0) this._act.shift();
+				this._act = newact;
+				this.refreshList();
+				this.ui.setListSelectValue("activities",val);
+			}
+		}
+	}
+	,onDown: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			var index = this.ui.lists.h["activities"].get_selectedIndex();
+			if(index < this.ui.lists.h["activities"].get_dataProvider().get_length() - 1) {
+				var val = this.ui.lists.h["activities"].get_dataProvider().get(index).value;
+				var newact = [];
+				var _g = 0;
+				var _g1 = this.ui.lists.h["activities"].get_dataProvider().get_length();
+				while(_g < _g1) {
+					var n = _g++;
+					if(n == index + 1) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(index).value);
+					} else if(n != index) {
+						newact.push(this.ui.lists.h["activities"].get_dataProvider().get(n).value);
+					}
+				}
+				while(this._act.length > 0) this._act.shift();
+				this._act = newact;
+				this.refreshList();
+				this.ui.setListSelectValue("activities",val);
+			}
+		}
+	}
+	,onRemove: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			this._act.splice(this.ui.lists.h["activities"].get_selectedIndex(),1);
+			this.refreshList();
+		}
+	}
+	,onAdd: function(evt) {
+		if(this.ui.inputs.h["name"].get_text() == "") {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noname"),420,150,this.stage);
+		} else if(this.ui.inputs.h["description"].get_text() == "") {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nodescription"),420,150,this.stage);
+		} else {
+			var found = false;
+			var _g = 0;
+			var _g1 = this._act;
+			while(_g < _g1.length) {
+				var acts = _g1[_g];
+				++_g;
+				if(acts.sceneid == this.ui.selects.h["scene"].get_selectedItem().value) {
+					found = true;
+				}
+			}
+			if(found) {
+				this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noscene"),420,150,this.stage);
+			} else {
+				var score = Math.round(this.ui.numerics.h["score"].get_value());
+				if(score < 0) {
+					score = 0;
+				}
+				if(score > 100) {
+					score = 100;
+				}
+				this._act.push({ name : this.ui.inputs.h["name"].get_text(), description : this.ui.inputs.h["description"].get_text(), scenename : this.ui.selects.h["scene"].get_selectedItem().text, sceneid : this.ui.selects.h["scene"].get_selectedItem().value, type : this.ui.selects.h["type"].get_selectedItem().value, score : score});
+				this.ui.inputs.h["name"].set_text("");
+				this.ui.inputs.h["description"].set_text("");
+				this.ui.setSelectValue("type","tracked");
+				this.ui.numerics.h["score"].set_value(60);
+				this.refreshList();
+			}
+		}
+	}
+	,onLoad: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			var act = this.ui.lists.h["activities"].get_selectedItem().value;
+			this.ui.inputs.h["name"].set_text(act.name);
+			this.ui.inputs.h["description"].set_text(act.description);
+			this.ui.setSelectValue("scene",act.sceneid);
+			this.ui.setSelectValue("type",act.type);
+			this.ui.numerics.h["score"].set_value(act.score);
+		}
+	}
+	,onUpdate: function(evt) {
+		if(this.ui.lists.h["activities"].get_selectedItem() != null) {
+			if(this.ui.inputs.h["name"].get_text() == "") {
+				this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noname"),420,150,this.stage);
+			} else if(this.ui.inputs.h["description"].get_text() == "") {
+				this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nodescription"),420,150,this.stage);
+			} else {
+				var found = false;
+				var _g = 0;
+				var _g1 = this._act;
+				while(_g < _g1.length) {
+					var acts = _g1[_g];
+					++_g;
+					if(acts.sceneid == this.ui.selects.h["scene"].get_selectedItem().value) {
+						found = true;
+					}
+				}
+				if(this.ui.selects.h["scene"].get_selectedItem().value == this.ui.lists.h["activities"].get_selectedItem().value.sceneid) {
+					found = false;
+				}
+				if(found) {
+					this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noscene"),420,150,this.stage);
+				} else {
+					var score = Math.round(this.ui.numerics.h["score"].get_value());
+					if(score < 0) {
+						score = 0;
+					}
+					if(score > 100) {
+						score = 100;
+					}
+					this._act[this.ui.lists.h["activities"].get_selectedIndex()] = { name : this.ui.inputs.h["name"].get_text(), description : this.ui.inputs.h["description"].get_text(), scenename : this.ui.selects.h["scene"].get_selectedItem().text, sceneid : this.ui.selects.h["scene"].get_selectedItem().value, type : this.ui.selects.h["type"].get_selectedItem().value, score : score};
+					this.ui.inputs.h["name"].set_text("");
+					this.ui.inputs.h["description"].set_text("");
+					this.ui.setSelectValue("type","tracked");
+					this.ui.numerics.h["score"].set_value(60);
+					this.refreshList();
+				}
+			}
+		}
+	}
+	,refreshList: function() {
+		var list = [];
+		var _g = 0;
+		var _g1 = this._act;
+		while(_g < _g1.length) {
+			var act = _g1[_g];
+			++_g;
+			list.push({ text : act.name, value : act});
+		}
+		this.ui.setListValues("activities",list);
+	}
+	,onSave: function(evt) {
+		var tmp = com_tilbuci_data_Global.ws;
+		var _g = new haxe_ds_StringMap();
+		var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+		_g.h["movie"] = value;
+		var value = com_tilbuci_statictools_StringStatic.jsonStringify(this._act);
+		_g.h["data"] = value;
+		tmp.send("Movie/SaveElearning",_g,$bind(this,this.onSaveReturn));
+	}
+	,onSaveReturn: function(ok,ld) {
+		if(ok) {
+			if(ld.map.h["e"] == 1) {
+				com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-ersave1"),320,150,com_tilbuci_data_Global.ln.get("default-ok"));
+			} else if(ld.map.h["e"] == 2) {
+				com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-ersave"),320,150,com_tilbuci_data_Global.ln.get("default-ok"));
+			} else {
+				com_tilbuci_data_Global.showMsg(com_tilbuci_data_Global.ln.get("window-movieelearn-oksave"));
+				feathers_core_PopUpManager.removePopUp(this);
+			}
+		} else {
+			com_tilbuci_data_Global.showPopup(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-ersave"),320,150,com_tilbuci_data_Global.ln.get("default-ok"));
+		}
+	}
+	,onList: function(ok,ld) {
+		if(!ok) {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nolist"),420,150,this.stage);
+			feathers_core_PopUpManager.removePopUp(this);
+		} else if(ld.map.h["e"] == 0) {
+			var ar = ld.map.h["list"];
+			if(ar.length > 0) {
+				var items = [];
+				var _g = 0;
+				while(_g < ar.length) {
+					var i = ar[_g];
+					++_g;
+					items.push({ text : Reflect.field(i,"title"), value : Reflect.field(i,"id")});
+				}
+				this.ui.setSelectOptions("scene",items);
+			}
+			var tmp = com_tilbuci_data_Global.ws;
+			var _g = new haxe_ds_StringMap();
+			var value = com_tilbuci_data_GlobalPlayer.movie.get_mvId();
+			_g.h["movie"] = value;
+			tmp.send("Movie/GetElearning",_g,$bind(this,this.onElearn));
+		} else {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-nolist"),420,150,this.stage);
+			feathers_core_PopUpManager.removePopUp(this);
+		}
+	}
+	,onElearn: function(ok,ld) {
+		if(!ok) {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noelearn"),420,150,this.stage);
+			this._act = [];
+		} else if(ld.map.h["e"] == 0) {
+			this._act = [];
+			var ar = ld.map.h["list"];
+			if(ar.length > 0) {
+				var _g = 0;
+				while(_g < ar.length) {
+					var i = ar[_g];
+					++_g;
+					this._act.push({ "name" : Reflect.field(i,"name"), "description" : Reflect.field(i,"description"), "scenename" : Reflect.field(i,"scenename"), "sceneid" : Reflect.field(i,"sceneid"), "type" : Reflect.field(i,"type"), "score" : Reflect.field(i,"score")});
+				}
+			}
+		} else {
+			this.ui.createWarning(com_tilbuci_data_Global.ln.get("window-movieelearn-title"),com_tilbuci_data_Global.ln.get("window-movieelearn-noelearn"),420,150,this.stage);
+			this._act = [];
+		}
+		this.refreshList();
+	}
+	,__class__: com_tilbuci_ui_window_movie_WindowMovieElearn
 });
 var com_tilbuci_ui_window_movie_WindowMovieNew = function(ac) {
 	com_tilbuci_ui_window_PopupWindow.call(this,ac,com_tilbuci_data_Global.ln.get("window-movienew-title"),800,com_tilbuci_ui_base_InterfaceFactory.pickValue(430,520),false);
@@ -158191,7 +158610,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 459037;
+	this.version = 458588;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";

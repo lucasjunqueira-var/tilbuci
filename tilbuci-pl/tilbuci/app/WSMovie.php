@@ -115,6 +115,9 @@ class WSMovie extends Webservice
 				case 'Movie/ExportMakers':
 					$this->exportMakers();
 					break;
+				case 'Movie/ExportElearn':
+					$this->exportElearn();
+					break;
                 case 'Movie/ExportPub':
 					$this->exportPub();
 					break;
@@ -147,6 +150,12 @@ class WSMovie extends Webservice
 					break;
                 case 'Movie/SaveNarrative':
 					$this->saveNarrative();
+					break;
+				case 'Movie/SaveElearning':
+					$this->saveElearning();
+					break;
+				case 'Movie/GetElearning':
+					$this->getElearning();
 					break;
                 case 'Movie/Republish':
 					$this->republish();
@@ -643,6 +652,22 @@ class WSMovie extends Webservice
             }
 		}
 	}
+
+	/**
+	 * Exports a movie as SCORM or cmi5 package for LMS.
+	 */
+	private function exportElearn() {
+		// required fields received?
+		if ($this->requiredFields(['movie', 'platform'])) {
+			$mv = new Movie;
+            $exp = $mv->exportElearn($this->user, $this->req['movie'], $this->req['platform']);
+            if ($exp === false) {
+                $this->returnRequest([ 'e' => 1, 'exp' => '' ]);
+            } else {
+                $this->returnRequest([ 'e' => 0, 'exp' => $exp ]);
+            }
+		}
+	}
     
     /**
 	 * Exports a movie for publishing services.
@@ -810,6 +835,32 @@ class WSMovie extends Webservice
 			$mv = new Movie;
 			$error = $mv->saveNarrative($this->user, $this->req['movie'], $this->req['data']);
             $this->returnRequest([ 'e' => $error, 'ids' => $mv->info ]);
+		}
+	}
+
+	/**
+	 * Saves the movie e-learning settings.
+	 */
+	private function saveElearning() {
+		// required fields received?
+		if ($this->requiredFields(['movie', 'data'])) {
+			$mv = new Movie;
+			$error = $mv->saveElearning($this->user, $this->req['movie'], $this->req['data']);
+            $this->returnRequest([ 'e' => $error ]);
+		}
+	}
+
+	/**
+	 * Lists move e-learning settings.
+	 */
+	private function getElearning() {
+		if ($this->requiredFields(['movie'])) {
+			$mv = new Movie;
+			$list = $mv->getElearning($this->user, $this->req['movie']);
+			$this->returnRequest([ 'e' => 0, 'list' => $list ]);
+		} else {
+			// error loading list
+			$this->returnRequest([ 'e' => 1 ]);
 		}
 	}
     

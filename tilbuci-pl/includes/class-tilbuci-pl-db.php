@@ -748,11 +748,7 @@ $gconf = [
         }
         
         // latest version known by this release
-        $max_version = 0;
-        $version_file = $tilbuci_dir . 'version.md';
-        if (file_exists($version_file)) {
-            $max_version = intval(trim(file_get_contents($version_file)));
-        }
+        $max_version = self::get_target_version();
         
         // collecting the update files by version number
         $updates = [];
@@ -783,6 +779,38 @@ $gconf = [
     }
     
     /**
+     * Gets the target version of the release: the highest value between the
+     * "version.md" indicator and the update scripts available.
+     *
+     * They may diverge in a release packaging (version.md not updated, for
+     * example); the update scripts are what really describe the database
+     * structure, so the highest one is used.
+     *
+     * @return int the target version (0 when it cannot be determined)
+     */
+    public static function get_target_version() {
+        $tilbuci_dir = dirname(dirname(__FILE__)) . '/tilbuci/';
+        $target = 0;
+        
+        $version_file = $tilbuci_dir . 'version.md';
+        if (file_exists($version_file)) {
+            $target = intval(trim(file_get_contents($version_file)));
+        }
+        
+        $update_dir = $tilbuci_dir . 'update/';
+        if (is_dir($update_dir)) {
+            foreach (glob($update_dir . '*.sql') as $file) {
+                $version = intval(basename($file, '.sql'));
+                if ($version > $target) {
+                    $target = $version;
+                }
+            }
+        }
+        
+        return $target;
+    }
+    
+    /**
      * Check and update plugin version by executing SQL update files
      * This should be called when the plugin page loads in WordPress dashboard
      */
@@ -806,14 +834,12 @@ $gconf = [
             $current_version = intval($current_version);
         }
         
-        // Get latest version from version.md file
-        $version_file = dirname(dirname(__FILE__)) . '/tilbuci/version.md';
-        if (!file_exists($version_file)) {
-            // debug only: error_log('TilBuci WP: version.md file not found');
+        // Get the latest version known by this release
+        $latest_version = self::get_target_version();
+        if ($latest_version <= 0) {
+            // debug only: error_log('TilBuci WP: release version could not be determined');
             return;
         }
-        
-        $latest_version = intval(trim(file_get_contents($version_file)));
         
         // If latest version is greater than current version, execute update files
         if ($latest_version > $current_version) {

@@ -110,7 +110,7 @@ if exist third (
 )
 
 REM Copy export subfolders
-set export_folders=desktop iframe mobile publish pwa runtimes site
+set export_folders=desktop iframe mobile publish pwa runtimes site elearning makers
 for %%f in (%export_folders%) do (
     if exist export\%%f (
         xcopy export\%%f temp_part1\export\%%f /E /I /Y
