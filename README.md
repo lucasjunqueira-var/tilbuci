@@ -8,9 +8,13 @@ Want to chat about the software, ask questions, and find out about TilBuci news?
 
 [![discord](https://github.com/user-attachments/assets/5df8aa51-44b4-4206-92fd-f6e9dd375e18)](http://discord.tilbuci.com.br/)
 
+## E-learning (LMS) support
+
+The content you create using TilBuci can be easily exported to educational platforms like Moodle* and similar ones. Create activities, set cut-off scores, and import them into your system to have rich and interactive content available for your students.
+
 ## TilBuci Showtime
 
-TilBuci Showtime is a complete solution for creating and managing digital content for events, exhibitions, and the like. Create your material using the TilBuci editor and distribute it across kiosks, totems, projections, and more in a simple and manageable way. Use customized hardware built on the Arduino* platform for interactions and send commands to your space's scenography, creating environments that respond to visitor interactions.
+TilBuci Showtime is a complete solution for creating and managing digital content for events, exhibitions, and the like. Create your material using the TilBuci editor and distribute it across kiosks, totems, projections, and more in a simple and manageable way. Use customized hardware built on the Arduino** platform for interactions and send commands to your space's scenography, creating environments that respond to visitor interactions.
 
 [![TilBuci Showtime](https://github.com/user-attachments/assets/8292cadc-52fd-441d-a768-d26a6782f620)](https://youtu.be/-vYDmaokqbY)
 
@@ -99,7 +103,7 @@ TilBuci is a web software with several multi-user features for collective creati
 
 ![webanddesktop](https://github.com/user-attachments/assets/dbe0975d-1201-408e-9524-e2e74bbaa0ec)
 
-TilBuci is also available as a WordPress plugin, integrating functionalities from both software programs. To learn more and see the installation steps, visit [plugin.tilbuci.com.br](https://plugin.tilbuci.com.br/)
+TilBuci is also available as a WordPress*** plugin, integrating functionalities from both software programs. To learn more and see the installation steps, visit [plugin.tilbuci.com.br](https://plugin.tilbuci.com.br/)
 
 ## Tutorials and examples
 
@@ -126,3 +130,11 @@ Want to learn more about creating interactions in TilBuci? Check out the TilBuci
 You can also try TilBuci online before even downloading and installing it. Just access [https://try.tilbuci.com.br/](https://try.tilbuci.com.br/)
 
 Feel free to send impressions and discussions to our e-mail: [doggo@tilbuci.com.br](mailto:doggo@tilbuci.com.br)
+
+---
+
+_\* TïlBuci is an independent software and is not affiliated with, endorsed by, or part of Moodle._
+
+_\*\* TïlBuci is not associated with, sponsored by, or officially connected to Arduino._
+
+_\*\*\* TïlBuci is an independent project and is not affiliated with, endorsed by, or part of WordPress._
